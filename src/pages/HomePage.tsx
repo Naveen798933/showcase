@@ -1,0 +1,157 @@
+import { useMemo, useState } from 'react';
+import { motion } from 'framer-motion';
+import {
+  getAllCategories,
+  getAllStatuses,
+  getAllTechnologies,
+  projects,
+  type ProjectCategory,
+  type ProjectStatus,
+} from '../data/projects';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { Hero } from '../components/Hero';
+import { ProjectFilters, type SortOption } from '../components/ProjectFilters';
+import { ProjectGrid } from '../components/ProjectGrid';
+import { AboutSection } from '../components/AboutSection';
+import { ContactSection } from '../components/ContactSection';
+
+export function HomePage() {
+  useDocumentTitle({
+    title: 'Vanguard — Software Engineering Project Showcase',
+    description:
+      'Explore shipped web applications, interactive 3D experiences, developer tools, and design systems driven by a centralized TypeScript registry.',
+  });
+
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState<ProjectCategory | 'All'>('All');
+  const [selectedStatus, setSelectedStatus] = useState<ProjectStatus | 'All'>('All');
+  const [selectedTech, setSelectedTech] = useState<string | 'All'>('All');
+  const [featuredOnly, setFeaturedOnly] = useState(false);
+  const [sortBy, setSortBy] = useState<SortOption>('featured');
+
+  const categories = useMemo(() => getAllCategories(), []);
+  const statuses = useMemo(() => getAllStatuses(), []);
+  const technologies = useMemo(() => getAllTechnologies(), []);
+
+  const hasActiveFilters =
+    searchQuery.trim() !== '' ||
+    selectedCategory !== 'All' ||
+    selectedStatus !== 'All' ||
+    selectedTech !== 'All' ||
+    featuredOnly;
+
+  const filteredProjects = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+
+    const filtered = projects.filter((project) => {
+      if (selectedCategory !== 'All' && project.category !== selectedCategory) return false;
+      if (selectedStatus !== 'All' && project.status !== selectedStatus) return false;
+      if (selectedTech !== 'All' && !project.techStack.includes(selectedTech)) return false;
+      if (featuredOnly && !project.featured) return false;
+
+      if (query) {
+        const haystack = [
+          project.title,
+          project.tagline,
+          project.description,
+          project.category,
+          project.status,
+          ...project.techStack,
+          ...project.features,
+        ]
+          .join(' ')
+          .toLowerCase();
+        return haystack.includes(query);
+      }
+
+      return true;
+    });
+
+    return [...filtered].sort((a, b) => {
+      if (sortBy === 'featured') {
+        if (a.featured !== b.featured) return a.featured ? -1 : 1;
+        return Number(b.year) - Number(a.year) || a.title.localeCompare(b.title);
+      }
+      if (sortBy === 'newest') {
+        return Number(b.year) - Number(a.year) || a.title.localeCompare(b.title);
+      }
+      return a.title.localeCompare(b.title);
+    });
+  }, [searchQuery, selectedCategory, selectedStatus, selectedTech, featuredOnly, sortBy]);
+
+  const handleReset = () => {
+    setSearchQuery('');
+    setSelectedCategory('All');
+    setSelectedStatus('All');
+    setSelectedTech('All');
+    setFeaturedOnly(false);
+    setSortBy('featured');
+  };
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.3 }}
+    >
+      <Hero />
+
+      {/* Main Showcase Section */}
+      <section id="projects" className="relative py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent-cyan">
+                Selected Work
+              </p>
+              <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+                Project Showcase
+              </h2>
+            </div>
+            <p className="max-w-md text-sm text-slate-400">
+              Filter by category, status, or technology stack — or press{' '}
+              <kbd className="rounded border border-white/15 bg-white/[0.05] px-1.5 py-0.5 font-mono text-[11px] text-slate-300">
+                /
+              </kbd>{' '}
+              to search instantly.
+            </p>
+          </div>
+
+          <div className="mb-10">
+            <ProjectFilters
+              searchQuery={searchQuery}
+              onSearchChange={setSearchQuery}
+              categories={categories}
+              selectedCategory={selectedCategory}
+              onCategoryChange={setSelectedCategory}
+              statuses={statuses}
+              selectedStatus={selectedStatus}
+              onStatusChange={setSelectedStatus}
+              technologies={technologies}
+              selectedTech={selectedTech}
+              onTechChange={setSelectedTech}
+              featuredOnly={featuredOnly}
+              onFeaturedToggle={() => setFeaturedOnly((prev) => !prev)}
+              sortBy={sortBy}
+              onSortChange={setSortBy}
+              resultCount={filteredProjects.length}
+              totalCount={projects.length}
+              hasActiveFilters={hasActiveFilters}
+              onReset={handleReset}
+            />
+          </div>
+
+          <ProjectGrid
+            projects={filteredProjects}
+            isFiltered={hasActiveFilters || sortBy !== 'featured'}
+            onReset={handleReset}
+          />
+        </div>
+      </section>
+
+      <AboutSection />
+      <ContactSection />
+    </motion.div>
+  );
+}

@@ -1,0 +1,102 @@
+import { useState } from 'react';
+import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail } from 'lucide-react';
+
+const EMAIL = 'hello@example.com';
+
+export function ContactSection() {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    } catch {
+      // Fallback for restricted clipboard contexts
+      window.location.href = `mailto:${EMAIL}`;
+    }
+  };
+
+  return (
+    <section id="contact" className="relative border-t border-white/[0.06] py-24 sm:py-32">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="glass-card relative overflow-hidden rounded-3xl p-8 sm:p-14">
+          {/* Subtle ambient glow */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent-cyan/15 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-accent-indigo/15 blur-3xl"
+          />
+
+          <div className="relative z-10 flex flex-col justify-between gap-10 lg:flex-row lg:items-center">
+            <div className="max-w-2xl">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent-cyan">
+                Let&apos;s Connect
+              </p>
+              <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white sm:text-5xl">
+                Hiring for your next high-impact product?
+              </h2>
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-300">
+                I&apos;m actively interested in Senior Frontend, Creative Engineering, and
+                Full-Stack roles where product polish and engineering rigor matter.
+              </p>
+            </div>
+
+            <div className="flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-stretch">
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-obsidian-950 transition hover:bg-slate-200"
+              >
+                {copied ? (
+                  <>
+                    <Check className="h-4 w-4 text-emerald-600" />
+                    Copied {EMAIL}
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-4 w-4" />
+                    Copy Email Address
+                  </>
+                )}
+              </button>
+
+              <div className="flex items-center justify-center gap-2.5">
+                <a
+                  href={`mailto:${EMAIL}`}
+                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2.5 text-xs font-medium text-white transition hover:border-white/30 hover:bg-white/[0.08]"
+                >
+                  <Mail className="h-3.5 w-3.5" />
+                  Email
+                </a>
+                <a
+                  href="https://github.com/example"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2.5 text-xs font-medium text-white transition hover:border-white/30 hover:bg-white/[0.08]"
+                >
+                  <Github className="h-3.5 w-3.5" />
+                  GitHub
+                  <ArrowUpRight className="h-3 w-3 opacity-60" />
+                </a>
+                <a
+                  href="https://linkedin.com/in/example"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2.5 text-xs font-medium text-white transition hover:border-white/30 hover:bg-white/[0.08]"
+                >
+                  <Linkedin className="h-3.5 w-3.5" />
+                  LinkedIn
+                  <ArrowUpRight className="h-3 w-3 opacity-60" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

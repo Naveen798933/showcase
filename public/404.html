@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting...</title>
+    <script>
+      (function () {
+        sessionStorage.redirect = location.href;
+        var pathParts = location.pathname.split('/').filter(Boolean);
+        var isGitHubSubpath =
+          location.hostname.endsWith('github.io') && pathParts.length > 0 && pathParts[0] !== 'projects';
+        var base = isGitHubSubpath ? '/' + pathParts[0] + '/' : '/';
+        location.replace(base);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
