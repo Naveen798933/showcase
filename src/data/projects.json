@@ -486,31 +486,32 @@
     {
       "id": "url-shortener",
       "title": "URL Shortener",
-      "subtitle": "Link aliasing & click analytics service",
+      "subtitle": "Compact URL shortening & persistent analytics",
       "category": "Full Stack / Developer Tools",
       "featured": false,
-      "status": "Browser-only demo",
-      "description": "A URL-shortening service project with a Node/Express API, MongoDB persistence design, custom aliases, click analytics and rate limiting. The public preview allows local aliases without a backend.",
+      "status": "Live",
+      "description": "LinkLite turns long URLs into genuinely shorter public links on a compact free domain, with custom aliases, 4–5 character automatic codes, persistent Cloudflare D1 storage, redirects and click analytics.",
       "technologies": [
         "HTML",
         "CSS",
         "JavaScript",
-        "Node.js",
-        "Express",
-        "MongoDB"
+        "Cloudflare Workers",
+        "Cloudflare Pages",
+        "Cloudflare D1",
+        "SQL"
       ],
       "highlights": [
-        "Custom alias creation and local click-count preview",
-        "Short-link API and database model",
-        "Rate limiting and deployment configuration"
+        "Compact random codes and custom aliases with verified character savings",
+        "Persistent SQL link storage, atomic redirects and live click analytics",
+        "Duplicate-alias protection and creation rate limiting"
       ],
-      "liveUrl": "https://naveen798933.github.io/url-shortner/",
+      "liveUrl": "https://nvln.pages.dev/",
       "repoUrl": "https://github.com/Naveen798933/url-shortner",
-      "scopeNote": "Browser-only preview verified. Aliases and click counts are local to the open page; persistent public short URLs require the server-backed Express/MongoDB service.",
-      "screenshotUrl": "https://naveen798933.github.io/url-shortner/",
+      "scopeNote": "Live creation, redirect and persisted click count verified in the browser. New links are only created if the full short URL is shorter than the original. Redirects count total visits, not unique visitors. Original Express/MongoDB source is retained in the repository.",
+      "screenshotUrl": "https://nvln.pages.dev/",
       "order": 16,
       "image": "assets/projects/url-shortener.jpg",
-      "imageAlt": "Actual screenshot of the URL Shortener public website or demo",
+      "imageAlt": "Live LinkLite URL Shortener interface displaying 61% character savings and one tracked redirect.",
       "viewButtonLabel": "View Project",
       "sourceButtonLabel": "GitHub"
     }
