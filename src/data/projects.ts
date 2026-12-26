@@ -21,8 +21,8 @@ export interface ProjectRecord {
   technologies: string[];
   highlights: string[];
   liveUrl: string;
-  /** Optional independently deployed admin console. */
-  adminUrl?: string;
+  /** Intentionally public, sample-only login details; never use production credentials. */
+  demoAccess?: { email: string; password: string };
   repoUrl: string;
   screenshotUrl: string;
   scopeNote: string;

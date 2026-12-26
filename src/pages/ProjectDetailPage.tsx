@@ -131,14 +131,6 @@ export function ProjectDetailPage() {
               {project.viewButtonLabel || 'View Project'}
               <ArrowUpRight className="h-4 w-4" />
             </a>
-            {project.adminUrl && (
-              <a href={project.adminUrl} target="_blank" rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-emerald-400/50 bg-emerald-950/70 px-6 py-3 text-sm font-semibold text-emerald-100 transition hover:bg-emerald-900">
-                <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
-                Admin Panel · Live
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
-            )}
             <a
               href={project.repoUrl}
               target="_blank"
@@ -169,6 +161,17 @@ export function ProjectDetailPage() {
           </div>
         </header>
 
+        {project.demoAccess && (
+          <section className="mt-8 rounded-2xl border border-accent-cyan/25 bg-accent-cyan/[0.06] p-5 sm:p-6">
+            <h2 className="font-display text-lg font-semibold text-white">Public client demo</h2>
+            <p className="mt-2 text-sm text-slate-300">Sign in with the public demo details below to explore the sample client workspace. No production data or administrator access is included.</p>
+            <dl className="mt-4 grid gap-3 sm:grid-cols-2">
+              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3"><dt className="text-xs text-slate-400">Demo email</dt><dd className="mt-1 break-all font-mono text-sm text-white">{project.demoAccess.email}</dd></div>
+              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3"><dt className="text-xs text-slate-400">Demo password</dt><dd className="mt-1 break-all font-mono text-sm text-white">{project.demoAccess.password}</dd></div>
+            </dl>
+            <p className="mt-4 text-xs text-slate-400">A private administrator console exists. Real workspace access requires administrator permission and an invitation code.</p>
+          </section>
+        )}
         {/* Actual Website Screenshot */}
         <button
           type="button"
@@ -274,13 +277,6 @@ export function ProjectDetailPage() {
                     {project.viewButtonLabel || 'View Project'}
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
-                  {project.adminUrl && (
-                    <a href={project.adminUrl} target="_blank" rel="noopener noreferrer"
-                      className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-emerald-400/50 bg-emerald-950/70 px-4 py-2.5 text-xs font-semibold text-emerald-100 transition hover:bg-emerald-900">
-                      Admin Panel · Live
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
-                  )}
                   <a
                     href={project.repoUrl}
                     target="_blank"

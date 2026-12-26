@@ -174,6 +174,14 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(function Pr
             )}
           </div>
 
+          {project.demoAccess && (
+            <div className="mt-4 rounded-xl border border-accent-cyan/25 bg-accent-cyan/[0.06] p-3 text-xs">
+              <p className="font-semibold text-accent-cyan">Public client demo login</p>
+              <p className="mt-2 break-all text-slate-200"><span className="text-slate-400">Email:</span> {project.demoAccess.email}</p>
+              <p className="mt-1 break-all text-slate-200"><span className="text-slate-400">Password:</span> {project.demoAccess.password}</p>
+              <p className="mt-2 text-[11px] text-slate-400">Sample data only. Real access requires administrator approval.</p>
+            </div>
+          )}
           {/* Subtle honest scope note */}
           <p className="mt-4 flex items-start gap-1.5 text-[11px] leading-relaxed text-slate-400">
             <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-500" aria-hidden="true" />
@@ -193,14 +201,6 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(function Pr
               {project.viewButtonLabel || 'View Project'}
               <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
-            {project.adminUrl && (
-              <a href={project.adminUrl} target="_blank" rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/50 bg-emerald-950/70 px-3.5 py-1.5 text-xs font-semibold text-emerald-100 transition hover:bg-emerald-900">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
-                Admin Panel · Live
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
-            )}
             <a
               href={project.repoUrl}
               target="_blank"
