@@ -359,7 +359,7 @@
       "category": "AI / Enterprise Software",
       "featured": true,
       "status": "Live platform",
-      "description": "A live enterprise exception-resolution workbench for invoice and procurement scenarios, with evidence-grounded rule-based explanations, deterministic policy checks, human approval workflows and an audit trail.",
+      "description": "A live enterprise exception-resolution workbench with CSV/Excel invoice intake, automated mismatch detection, evidence-grounded explanations, deterministic policy and human approval workflows.",
       "technologies": [
         "React",
         "TypeScript",
@@ -370,15 +370,15 @@
         "Pydantic"
       ],
       "highlights": [
-        "Exception triage and evidence inspection",
-        "Confidence-based policy gating",
-        "Human review and audit-friendly resolution",
-        "Isolated visitor workspaces and configurable policy thresholds"
+        "CSV/XLSX invoice preview, validation and exception detection",
+        "Evidence inspection and mandatory human review of imported records",
+        "Configurable deterministic policy and audit-friendly resolution",
+        "Isolated visitor workspaces with duplicate-import prevention"
       ],
       "liveUrl": "https://supervity-two.vercel.app/",
       "repoUrl": "https://github.com/Naveen798933/supervity",
       "screenshotUrl": "https://supervity-two.vercel.app/",
-      "scopeNote": "Live FastAPI and React workbench. Visitors receive isolated sample records; resolution, policy and reset flows were verified. No real ERP or payment integration; temporary sample storage.",
+      "scopeNote": "Live React/FastAPI workbench. Invoice upload, detection, human approval and audit trail verified using synthetic data; no real ERP or payment integration, and no external LLM. Temporary visitor storage.",
       "order": 12,
       "image": "assets/projects/resolve-ai.jpg",
       "imageAlt": "Actual screenshot of the ResolveAI public website or demo",
