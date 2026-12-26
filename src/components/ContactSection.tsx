@@ -83,7 +83,7 @@ export function ContactSection() {
                   <ArrowUpRight className="h-3 w-3 opacity-60" />
                 </a>
                 <a
-                  href="https://linkedin.com/in/example"
+                  href="https://www.linkedin.com/in/naveen-kota-595924378"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2.5 text-xs font-medium text-white transition hover:border-white/30 hover:bg-white/[0.08]"
