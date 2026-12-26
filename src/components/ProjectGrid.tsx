@@ -1,8 +1,12 @@
+import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { FolderSearch, RotateCcw, Globe, FlaskConical } from 'lucide-react';
+import { FolderSearch, RotateCcw, Globe, FlaskConical, ChevronDown, ChevronUp } from 'lucide-react';
 import type { Project } from '../data/projects';
 import { isLiveStatus } from '../data/projectStatus';
+import { useReducedMotion } from '../hooks/useReducedMotion';
 import { ProjectCard, type ProjectViewMode } from './ProjectCard';
+
+const INITIAL_VISIBLE_COUNT = 3;
 
 interface ProjectGridProps {
   projects: Project[];
@@ -19,6 +23,9 @@ export function ProjectGrid({
   onSelectTech,
   onReset,
 }: ProjectGridProps) {
+  const [showAll, setShowAll] = useState(false);
+  const reducedMotion = useReducedMotion();
+
   if (projects.length === 0) {
     return (
       <motion.div
@@ -55,6 +62,17 @@ export function ProjectGrid({
   if (!isFiltered) {
     const live = projects.filter((project) => isLiveStatus(project.status));
     const demos = projects.filter((project) => !isLiveStatus(project.status));
+    const visibleLive = showAll ? live : live.slice(0, INITIAL_VISIBLE_COUNT);
+    const hasMore = projects.length > visibleLive.length;
+    const remainingCount = projects.length - visibleLive.length;
+
+    const handleShowLess = () => {
+      setShowAll(false);
+      document.getElementById('projects')?.scrollIntoView({
+        behavior: reducedMotion ? 'auto' : 'smooth',
+        block: 'start',
+      });
+    };
 
     return (
       <div className="space-y-16">
@@ -71,14 +89,14 @@ export function ProjectGrid({
             </div>
             <motion.div layout className={gridClass}>
               <AnimatePresence mode="popLayout">
-                {live.map((project, index) => (
+                {visibleLive.map((project, index) => (
                   <ProjectCard
                     key={project.id}
                     project={project}
                     index={index}
                     viewMode={viewMode}
                     onSelectTech={onSelectTech}
-                    featuredLayout={viewMode === 'grid' && index === 0 && project.featured}
+                    featuredLayout={showAll && viewMode === 'grid' && index === 0 && project.featured}
                   />
                 ))}
               </AnimatePresence>
@@ -86,36 +104,90 @@ export function ProjectGrid({
           </section>
         )}
 
-        {demos.length > 0 && (
-          <section aria-labelledby="demo-projects-heading">
-            <div className="mb-6 flex items-center justify-between gap-3 border-b border-white/[0.08] pb-3.5">
-              <div>
-                <div className="flex items-center gap-2.5">
-                  <FlaskConical className="h-5 w-5 text-amber-300" aria-hidden="true" />
-                  <h3 id="demo-projects-heading" className="font-display text-xl font-semibold text-white">
-                    Demos &amp; Prototypes
-                  </h3>
+        <AnimatePresence initial={false}>
+          {showAll && demos.length > 0 && (
+            <motion.section
+              key="demos-section"
+              aria-labelledby="demo-projects-heading"
+              initial={reducedMotion ? false : { opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reducedMotion ? undefined : { opacity: 0, y: 12 }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div className="mb-6 flex items-center justify-between gap-3 border-b border-white/[0.08] pb-3.5">
+                <div>
+                  <div className="flex items-center gap-2.5">
+                    <FlaskConical className="h-5 w-5 text-amber-300" aria-hidden="true" />
+                    <h3 id="demo-projects-heading" className="font-display text-xl font-semibold text-white">
+                      Demos &amp; Prototypes
+                    </h3>
+                  </div>
+                  <p className="mt-1 text-xs text-slate-400">
+                    Interactive demos, read-only catalogs and local prototypes.
+                  </p>
                 </div>
-                <p className="mt-1 text-xs text-slate-400">
-                  Interactive demos, read-only catalogs and local prototypes.
-                </p>
+                <span className="shrink-0 font-mono text-xs text-slate-400">{demos.length} projects</span>
               </div>
-              <span className="shrink-0 font-mono text-xs text-slate-400">{demos.length} projects</span>
-            </div>
-            <motion.div layout className={gridClass}>
-              <AnimatePresence mode="popLayout">
-                {demos.map((project, index) => (
-                  <ProjectCard
-                    key={project.id}
-                    project={project}
-                    index={index}
-                    viewMode={viewMode}
-                    onSelectTech={onSelectTech}
-                  />
-                ))}
-              </AnimatePresence>
-            </motion.div>
-          </section>
+              <motion.div layout className={gridClass}>
+                <AnimatePresence mode="popLayout">
+                  {demos.map((project, index) => (
+                    <ProjectCard
+                      key={project.id}
+                      project={project}
+                      index={index}
+                      viewMode={viewMode}
+                      onSelectTech={onSelectTech}
+                    />
+                  ))}
+                </AnimatePresence>
+              </motion.div>
+            </motion.section>
+          )}
+        </AnimatePresence>
+
+        {(hasMore || (showAll && projects.length > INITIAL_VISIBLE_COUNT)) && (
+          <motion.div
+            initial={reducedMotion ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="flex justify-center pt-2"
+          >
+            {!showAll ? (
+              <motion.button
+                type="button"
+                onClick={() => setShowAll(true)}
+                whileHover={reducedMotion ? undefined : { scale: 1.03, y: -2 }}
+                whileTap={reducedMotion ? undefined : { scale: 0.97 }}
+                className="glass-card glass-card-hover group inline-flex items-center gap-3 rounded-full px-7 py-3.5 text-sm font-semibold text-white transition hover:border-accent-cyan/50 hover:text-accent-cyan"
+                aria-expanded={false}
+              >
+                <span>View More Projects</span>
+                <span className="rounded-full border border-accent-cyan/30 bg-accent-cyan/10 px-2 py-0.5 font-mono text-xs text-accent-cyan">
+                  +{remainingCount}
+                </span>
+                <motion.span
+                  aria-hidden="true"
+                  animate={reducedMotion ? undefined : { y: [0, 3, 0] }}
+                  transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+                  className="inline-flex text-accent-cyan"
+                >
+                  <ChevronDown className="h-4 w-4" />
+                </motion.span>
+              </motion.button>
+            ) : (
+              <motion.button
+                type="button"
+                onClick={handleShowLess}
+                whileHover={reducedMotion ? undefined : { scale: 1.03, y: -2 }}
+                whileTap={reducedMotion ? undefined : { scale: 0.97 }}
+                className="glass-card glass-card-hover inline-flex items-center gap-2.5 rounded-full px-6 py-3 text-sm font-medium text-slate-200 transition hover:border-accent-cyan/40 hover:text-accent-cyan"
+                aria-expanded={true}
+              >
+                <span>Show Less</span>
+                <ChevronUp className="h-4 w-4" aria-hidden="true" />
+              </motion.button>
+            )}
+          </motion.div>
         )}
       </div>
     );
