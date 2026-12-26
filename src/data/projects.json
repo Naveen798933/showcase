@@ -518,8 +518,8 @@
       "subtitle": "Enterprise CRM & sales pipeline workspace",
       "category": "Full Stack / Enterprise Software",
       "featured": true,
-      "status": "Read-only demo",
-      "description": "A full-stack customer relationship management project with sales pipeline management, leads, task coordination and reporting. The public demo exposes sample deal stages and search without requiring an account.",
+      "status": "Live platform",
+      "description": "An invite-only, full-stack CRM with lead, customer, sales pipeline, task and meeting management, sales analytics, and CSV reporting. The deployed workspace uses a live MongoDB database; a read-only sample demo is available from the sign-in page.",
       "technologies": [
         "React",
         "TypeScript",
@@ -531,13 +531,13 @@
         "Tailwind CSS"
       ],
       "highlights": [
-        "Read-only sales pipeline with search and stage filters",
-        "Lead, deal, task and reporting architecture",
-        "Role-based access, JWT refresh rotation and modular API design"
+        "Lead, customer, sales pipeline, task and meeting management",
+        "Role-based invitation access and rotating JWT sessions",
+        "MongoDB-backed analytics, notifications and CSV reporting"
       ],
-      "liveUrl": "https://pipeline-os-project-nu.vercel.app/demo",
+      "liveUrl": "https://pipeline-os-project-nu.vercel.app/login",
       "repoUrl": "https://github.com/Naveen798933/PipelineOS_project",
-      "scopeNote": "Public read-only demo verified. Deals and monetary amounts are illustrative; authenticated CRM and live database workflows were not independently tested.",
+      "scopeNote": "Live API and database verified; 51 API response checks passed on an isolated MongoDB database. Workspace access requires an invitation; public sample demo is available from sign-in.",
       "screenshotUrl": "https://pipeline-os-project-nu.vercel.app/demo",
       "order": 17,
       "image": "assets/projects/pipeline-os.jpg",
