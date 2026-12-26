@@ -515,11 +515,11 @@
     {
       "id": "pipeline-os",
       "title": "PipelineOS",
-      "subtitle": "Enterprise CRM & sales pipeline workspace",
+      "subtitle": "Enterprise CRM & live admin console",
       "category": "Full Stack / Enterprise Software",
       "featured": true,
       "status": "Live platform",
-      "description": "An invite-only, full-stack CRM with lead, customer, sales pipeline, task and meeting management, sales analytics, and CSV reporting. The deployed workspace uses a live MongoDB database; a read-only sample demo is available from the sign-in page.",
+      "description": "A full-stack, invite-only CRM with leads, customers, deals, tasks, meetings, analytics and CSV reporting. The CRM and its independently deployed admin console connect to the same live MongoDB-backed API. The admin console provides team invitations, access management and live service monitoring.",
       "technologies": [
         "React",
         "TypeScript",
@@ -533,17 +533,19 @@
       "highlights": [
         "Lead, customer, sales pipeline, task and meeting management",
         "Role-based invitation access and rotating JWT sessions",
-        "MongoDB-backed analytics, notifications and CSV reporting"
+        "MongoDB-backed analytics, notifications and CSV reporting",
+        "Separate administrator console for team invitations, role management and connection monitoring"
       ],
       "liveUrl": "https://pipeline-os-project-nu.vercel.app/login",
       "repoUrl": "https://github.com/Naveen798933/PipelineOS_project",
-      "scopeNote": "Live API and database verified; 51 API response checks passed on an isolated MongoDB database. Workspace access requires an invitation; public sample demo is available from sign-in.",
+      "scopeNote": "CRM and admin console are live. Owner login and all 10 production connection checks verified. Role-restricted admin access; public sample demo remains available from CRM sign-in.",
       "screenshotUrl": "https://pipeline-os-project-nu.vercel.app/demo",
       "order": 17,
       "image": "assets/projects/pipeline-os.jpg",
       "imageAlt": "Actual screenshot of the PipelineOS public website or demo",
-      "viewButtonLabel": "View Project",
-      "sourceButtonLabel": "GitHub"
+      "viewButtonLabel": "Open CRM",
+      "sourceButtonLabel": "GitHub",
+      "adminUrl": "https://pipelineos-admin.vercel.app/"
     }
   ]
 }

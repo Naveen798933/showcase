@@ -193,6 +193,14 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(function Pr
               {project.viewButtonLabel || 'View Project'}
               <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
+            {project.adminUrl && (
+              <a href={project.adminUrl} target="_blank" rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/50 bg-emerald-950/70 px-3.5 py-1.5 text-xs font-semibold text-emerald-100 transition hover:bg-emerald-900">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+                Admin Panel · Live
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            )}
             <a
               href={project.repoUrl}
               target="_blank"

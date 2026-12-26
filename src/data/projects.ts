@@ -21,6 +21,8 @@ export interface ProjectRecord {
   technologies: string[];
   highlights: string[];
   liveUrl: string;
+  /** Optional independently deployed admin console. */
+  adminUrl?: string;
   repoUrl: string;
   screenshotUrl: string;
   scopeNote: string;
