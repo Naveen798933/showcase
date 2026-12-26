@@ -37,11 +37,11 @@ export function ContactSection() {
                 Let&apos;s Connect
               </p>
               <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white sm:text-5xl">
-                Hiring for your next high-impact product?
+                Looking for a junior developer who builds and ships?
               </h2>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-white">
-                I&apos;m actively interested in Senior Frontend, Creative Engineering, and
-                Full-Stack roles where product polish and engineering rigor matter.
+                I&apos;m a final-year B.Tech CSE student (2027) seeking Software Engineer, Full Stack Developer
+                and Junior Software Developer roles.
               </p>
             </div>
 

@@ -68,7 +68,7 @@ export function Hero() {
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
                 </span>
-                Open to Senior Frontend &amp; Full-Stack Opportunities
+                Open to Junior Software &amp; Full Stack roles
               </span>
             </div>
 

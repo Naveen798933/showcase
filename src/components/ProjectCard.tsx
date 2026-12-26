@@ -55,7 +55,7 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(function Pr
       }
       className={`glass-card glass-card-hover group relative flex h-full overflow-hidden rounded-2xl ${
         isList
-          ? 'flex-col sm:flex-row sm:items-stretch'
+          ? 'flex-row items-stretch'
           : featuredLayout
             ? 'flex-col md:col-span-2 lg:grid lg:grid-cols-12'
             : 'flex-col'
@@ -72,7 +72,7 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(function Pr
         to={`/projects/${project.id}`}
         className={`relative block shrink-0 overflow-hidden bg-obsidian-900 ${
           isList
-            ? 'aspect-[16/10] sm:aspect-auto sm:w-64 md:w-72'
+            ? 'w-28 self-stretch sm:w-64 md:w-72'
             : featuredLayout
               ? 'aspect-[16/10] lg:col-span-7 lg:aspect-auto lg:min-h-[340px]'
               : 'aspect-[16/10]'
@@ -89,7 +89,7 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(function Pr
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian-950/75 via-obsidian-950/10 to-transparent" />
 
         {/* Top badges */}
-        <div className="absolute left-3 right-3 top-3 z-10 flex flex-wrap items-center justify-between gap-2">
+        <div className={`absolute left-3 right-3 top-3 z-10 flex-wrap items-center justify-between gap-2 ${isList ? 'hidden sm:flex' : 'flex'}`}>
           <StatusBadge status={project.status} />
           {project.featured && (
             <span className="inline-flex items-center gap-1 rounded-full border border-accent-cyan/35 bg-obsidian-950/80 px-2.5 py-0.5 text-[11px] font-medium text-accent-cyan backdrop-blur-md">
@@ -111,7 +111,7 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(function Pr
 
       {/* Card Body */}
       <div
-        className={`relative z-10 flex flex-1 flex-col p-5 sm:p-6 ${
+        className={`relative z-10 flex min-w-0 flex-1 flex-col ${isList ? 'p-4' : 'p-5'} sm:p-6 ${
           isList
             ? 'sm:justify-between'
             : featuredLayout
@@ -143,12 +143,12 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(function Pr
             </span>
           </div>
 
-          <p className="mt-3 text-sm leading-relaxed text-slate-300/90">
+          <p className={`mt-3 text-sm leading-relaxed text-slate-300/90 ${isList ? 'hidden sm:block' : ''}`}>
             {featuredLayout && !isList ? project.description : project.description}
           </p>
 
           {/* Tech stack pills (clickable to filter) */}
-          <div className="mt-4 flex flex-wrap gap-1.5">
+          <div className={`mt-4 flex-wrap gap-1.5 ${isList ? 'hidden sm:flex' : 'flex'}`}>
             {visibleTech.map((tech) =>
               onSelectTech ? (
                 <button
@@ -176,9 +176,9 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(function Pr
             )}
           </div>
 
-          {project.demoAccess && <DemoCredentials {...project.demoAccess} />}
+          {project.demoAccess && !isList && <DemoCredentials {...project.demoAccess} />}
           {/* Subtle honest scope note */}
-          <p className="mt-4 flex items-start gap-1.5 text-[11px] leading-relaxed text-slate-400">
+          <p className={`mt-4 items-start gap-1.5 text-[11px] leading-relaxed text-slate-400 ${isList ? 'hidden sm:flex' : 'flex'}`}>
             <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-500" aria-hidden="true" />
             <span className="line-clamp-2">{project.scopeNote}</span>
           </p>
