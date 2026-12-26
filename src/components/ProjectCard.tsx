@@ -1,3 +1,4 @@
+import { DemoCredentials } from './DemoCredentials';
 import { forwardRef, useCallback, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -174,14 +175,7 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(function Pr
             )}
           </div>
 
-          {project.demoAccess && (
-            <div className="mt-4 rounded-xl border border-accent-cyan/25 bg-accent-cyan/[0.06] p-3 text-xs">
-              <p className="font-semibold text-accent-cyan">Public client demo login</p>
-              <p className="mt-2 break-all text-slate-200"><span className="text-slate-400">Email:</span> {project.demoAccess.email}</p>
-              <p className="mt-1 break-all text-slate-200"><span className="text-slate-400">Password:</span> {project.demoAccess.password}</p>
-              <p className="mt-2 text-[11px] text-slate-400">Sample data only. Real access requires administrator approval.</p>
-            </div>
-          )}
+          {project.demoAccess && <DemoCredentials {...project.demoAccess} />}
           {/* Subtle honest scope note */}
           <p className="mt-4 flex items-start gap-1.5 text-[11px] leading-relaxed text-slate-400">
             <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-500" aria-hidden="true" />

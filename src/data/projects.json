@@ -519,7 +519,7 @@
       "category": "Full Stack / Enterprise Software",
       "featured": true,
       "status": "Live platform",
-      "description": "A full-stack CRM with leads, customers, sales pipeline, tasks, meetings, analytics and CSV reporting. Visitors can explore the client workspace through an isolated public demo with sample records. A separate private administration console manages workspace invitations and roles; actual workspace registration requires administrator approval.",
+      "description": "A full-stack CRM with leads, customers, sales pipeline, tasks, meetings, analytics and CSV reporting. Visitors can sign in to the original client workspace using public demo credentials and explore sample records. A separate private administration console manages workspace invitations and roles; actual workspace registration requires administrator approval.",
       "technologies": [
         "React",
         "TypeScript",
@@ -536,14 +536,14 @@
         "MongoDB-backed analytics, notifications and CSV reporting",
         "Separate administrator console for team invitations, role management and connection monitoring"
       ],
-      "liveUrl": "https://pipeline-os-project-nu.vercel.app/login?demo=1",
+      "liveUrl": "https://pipeline-os-project-nu.vercel.app/login",
       "repoUrl": "https://github.com/Naveen798933/PipelineOS_project",
-      "scopeNote": "Client CRM and private admin console are live; 10 production connection checks passed. Public demo uses sample data only. Real workspace access requires an administrator-approved invitation.",
-      "screenshotUrl": "https://pipeline-os-project-nu.vercel.app/demo",
+      "scopeNote": "Client CRM and private admin console are live; 10 production connection checks passed. Public demo credentials open the original client workspace with isolated sample records. Real workspace access requires an administrator-approved invitation.",
+      "screenshotUrl": "https://pipeline-os-project-nu.vercel.app/login",
       "order": 17,
       "image": "assets/projects/pipeline-os.jpg",
       "imageAlt": "Actual screenshot of the PipelineOS public website or demo",
-      "viewButtonLabel": "Explore Client Demo",
+      "viewButtonLabel": "Open Client Panel",
       "sourceButtonLabel": "GitHub",
       "demoAccess": {
         "email": "demo@pipelineos.example",

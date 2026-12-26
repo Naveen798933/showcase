@@ -1,3 +1,4 @@
+import { DemoCredentials } from '../components/DemoCredentials';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -161,17 +162,7 @@ export function ProjectDetailPage() {
           </div>
         </header>
 
-        {project.demoAccess && (
-          <section className="mt-8 rounded-2xl border border-accent-cyan/25 bg-accent-cyan/[0.06] p-5 sm:p-6">
-            <h2 className="font-display text-lg font-semibold text-white">Public client demo</h2>
-            <p className="mt-2 text-sm text-slate-300">Sign in with the public demo details below to explore the sample client workspace. No production data or administrator access is included.</p>
-            <dl className="mt-4 grid gap-3 sm:grid-cols-2">
-              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3"><dt className="text-xs text-slate-400">Demo email</dt><dd className="mt-1 break-all font-mono text-sm text-white">{project.demoAccess.email}</dd></div>
-              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3"><dt className="text-xs text-slate-400">Demo password</dt><dd className="mt-1 break-all font-mono text-sm text-white">{project.demoAccess.password}</dd></div>
-            </dl>
-            <p className="mt-4 text-xs text-slate-400">A private administrator console exists. Real workspace access requires administrator permission and an invitation code.</p>
-          </section>
-        )}
+        {project.demoAccess && <DemoCredentials {...project.demoAccess} />}
         {/* Actual Website Screenshot */}
         <button
           type="button"
