@@ -7,9 +7,9 @@ import {
   ArrowUpRight,
   Check,
   CheckCircle2,
-  Cpu,
   Expand,
   Github,
+  Info,
   Layers,
   Share2,
   Star,
@@ -32,6 +32,10 @@ export function ProjectDetailPage() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [copiedLink, setCopiedLink] = useState(false);
 
+  useEffect(() => {
+    setLightboxIndex(null);
+  }, [id]);
+
   const handleShare = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);
@@ -42,20 +46,18 @@ export function ProjectDetailPage() {
     }
   };
 
-  useEffect(() => {
-    setLightboxIndex(null);
-  }, [id]);
-
   useDocumentTitle({
-    title: project ? `${project.title} — Vanguard Showcase` : 'Project Not Found — Vanguard',
-    description: project?.tagline ?? 'The requested project could not be found.',
+    title: project
+      ? `${project.title} — Kota Naveen`
+      : 'Project Not Found — Kota Naveen',
+    description: project?.subtitle ?? 'The requested project could not be found.',
   });
 
   if (!project) {
     return (
       <NotFoundPage
         title="Project Not Found"
-        message={`We couldn't find a project with ID "${id ?? ''}". It may have been renamed or removed from src/data/projects.ts.`}
+        message={`We couldn't find a project with ID "${id ?? ''}". It may have been renamed or removed from src/data/projects.json.`}
       />
     );
   }
@@ -68,8 +70,8 @@ export function ProjectDetailPage() {
       : [
           {
             src: project.thumbnail,
-            alt: `${project.title} primary showcase screenshot`,
-            caption: project.tagline,
+            alt: project.imageAlt,
+            caption: project.subtitle,
           },
         ];
 
@@ -99,11 +101,13 @@ export function ProjectDetailPage() {
             <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-medium text-slate-300">
               {project.category}
             </span>
-            <span className="font-mono text-xs text-slate-400">{project.year}</span>
+            <span className="font-mono text-xs text-slate-400">
+              #{String(project.order).padStart(2, '0')}
+            </span>
             {project.featured && (
               <span className="inline-flex items-center gap-1 rounded-full border border-accent-cyan/30 bg-accent-cyan/10 px-3 py-1 text-xs font-medium text-accent-cyan">
                 <Star className="h-3 w-3 fill-accent-cyan" />
-                Featured Build
+                Featured Project
               </span>
             )}
           </div>
@@ -112,7 +116,9 @@ export function ProjectDetailPage() {
             {project.title}
           </h1>
 
-          <p className="mt-4 max-w-3xl text-lg leading-relaxed text-slate-300">{project.tagline}</p>
+          <p className="mt-4 max-w-3xl text-lg leading-relaxed text-slate-300">
+            {project.subtitle}
+          </p>
 
           {/* Primary External Links */}
           <div className="mt-8 flex flex-wrap items-center gap-3.5">
@@ -122,17 +128,17 @@ export function ProjectDetailPage() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-obsidian-950 transition hover:bg-slate-200"
             >
-              Launch Live Project
+              {project.viewButtonLabel || 'View Project'}
               <ArrowUpRight className="h-4 w-4" />
             </a>
             <a
-              href={project.githubUrl}
+              href={project.repoUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 py-3 text-sm font-medium text-white transition hover:border-white/30 hover:bg-white/[0.08]"
             >
               <Github className="h-4 w-4" />
-              View Source Code
+              {project.sourceButtonLabel || 'GitHub'}
               <ArrowUpRight className="h-4 w-4 opacity-70" />
             </a>
             <button
@@ -155,7 +161,7 @@ export function ProjectDetailPage() {
           </div>
         </header>
 
-        {/* Hero Thumbnail */}
+        {/* Actual Website Screenshot */}
         <button
           type="button"
           onClick={() => setLightboxIndex(0)}
@@ -164,30 +170,14 @@ export function ProjectDetailPage() {
         >
           <img
             src={resolveAssetUrl(project.thumbnail)}
-            alt={`${project.title} primary showcase screenshot`}
-            className="aspect-[16/9] w-full object-cover object-center transition duration-700 group-hover:scale-[1.02]"
+            alt={project.imageAlt}
+            className="aspect-[16/10] w-full object-cover object-top transition duration-700 group-hover:scale-[1.02]"
           />
           <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-obsidian-950/80 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-md transition group-hover:bg-accent-cyan group-hover:text-obsidian-950">
             <Expand className="h-3.5 w-3.5" />
-            Expand Preview
+            Expand Screenshot
           </span>
         </button>
-
-        {/* Optional Metrics Strip */}
-        {project.metrics && project.metrics.length > 0 && (
-          <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
-            {project.metrics.map((metric) => (
-              <div key={metric.label} className="glass-card rounded-2xl p-5">
-                <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
-                  {metric.label}
-                </p>
-                <p className="mt-1.5 font-display text-2xl font-semibold text-white">
-                  {metric.value}
-                </p>
-              </div>
-            ))}
-          </div>
-        )}
 
         {/* Main Content Grid */}
         <div className="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-12">
@@ -198,61 +188,33 @@ export function ProjectDetailPage() {
               <p className="mt-4 text-base leading-relaxed text-slate-300">{project.description}</p>
             </section>
 
-            {project.architectureNote && (
-              <section className="glass-card rounded-2xl p-6 sm:p-7">
-                <div className="flex items-center gap-2.5 text-accent-cyan">
-                  <Cpu className="h-5 w-5" />
-                  <h2 className="font-display text-lg font-semibold text-white">
-                    Architecture &amp; Engineering Notes
-                  </h2>
-                </div>
-                <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                  {project.architectureNote}
-                </p>
-              </section>
-            )}
+            {/* Honest Scope & Verification Note */}
+            <section className="rounded-2xl border border-amber-500/25 bg-amber-500/[0.06] p-6">
+              <div className="flex items-center gap-2.5 text-amber-300">
+                <Info className="h-5 w-5 shrink-0" aria-hidden="true" />
+                <h2 className="font-display text-base font-semibold text-amber-200">
+                  Scope &amp; Verification Note
+                </h2>
+              </div>
+              <p className="mt-2.5 text-sm leading-relaxed text-amber-100/90">
+                {project.scopeNote}
+              </p>
+            </section>
 
             <section>
-              <h2 className="font-display text-2xl font-semibold text-white">Key Features</h2>
+              <h2 className="font-display text-2xl font-semibold text-white">Key Highlights</h2>
               <ul className="mt-5 space-y-3">
-                {project.features.map((feature) => (
+                {project.highlights.map((highlight) => (
                   <li
-                    key={feature}
+                    key={highlight}
                     className="flex items-start gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] p-4 text-sm leading-relaxed text-slate-200"
                   >
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent-emerald" />
-                    <span>{feature}</span>
+                    <span>{highlight}</span>
                   </li>
                 ))}
               </ul>
             </section>
-
-            {/* Screenshot Gallery */}
-            {project.screenshots.length > 1 && (
-              <section>
-                <h2 className="font-display text-2xl font-semibold text-white">Gallery</h2>
-                <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  {project.screenshots.map((shot, idx) => (
-                    <button
-                      key={`${shot.src}-${idx}`}
-                      type="button"
-                      onClick={() => setLightboxIndex(idx)}
-                      className="glass-card group overflow-hidden rounded-xl text-left transition hover:border-white/25"
-                    >
-                      <div className="relative overflow-hidden">
-                        <img
-                          src={resolveAssetUrl(shot.src)}
-                          alt={shot.alt}
-                          loading="lazy"
-                          className="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-105"
-                        />
-                      </div>
-                      <p className="p-3.5 text-xs leading-relaxed text-slate-400">{shot.caption}</p>
-                    </button>
-                  ))}
-                </div>
-              </section>
-            )}
           </div>
 
           {/* Right Sticky Sidebar Metadata */}
@@ -280,21 +242,17 @@ export function ProjectDetailPage() {
                 <dl className="mt-4 space-y-3 text-sm">
                   <div className="flex justify-between gap-4 border-b border-white/[0.06] pb-3">
                     <dt className="text-slate-400">Status</dt>
-                    <dd className="font-medium text-white">{project.status}</dd>
+                    <dd className="text-right font-medium text-white">{project.status}</dd>
                   </div>
                   <div className="flex justify-between gap-4 border-b border-white/[0.06] pb-3">
                     <dt className="text-slate-400">Category</dt>
                     <dd className="text-right font-medium text-white">{project.category}</dd>
                   </div>
-                  {project.role && (
-                    <div className="flex justify-between gap-4 border-b border-white/[0.06] pb-3">
-                      <dt className="text-slate-400">Role</dt>
-                      <dd className="text-right font-medium text-white">{project.role}</dd>
-                    </div>
-                  )}
                   <div className="flex justify-between gap-4">
-                    <dt className="text-slate-400">Year</dt>
-                    <dd className="font-mono font-medium text-white">{project.year}</dd>
+                    <dt className="text-slate-400">Selection</dt>
+                    <dd className="text-right font-medium text-white">
+                      {project.featured ? 'Featured' : 'Additional'}
+                    </dd>
                   </div>
                 </dl>
 
@@ -305,17 +263,17 @@ export function ProjectDetailPage() {
                     rel="noopener noreferrer"
                     className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-white px-4 py-2.5 text-xs font-semibold text-obsidian-950 transition hover:bg-slate-200"
                   >
-                    Open Live Demo
+                    {project.viewButtonLabel || 'View Project'}
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
                   <a
-                    href={project.githubUrl}
+                    href={project.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2.5 text-xs font-medium text-white transition hover:border-white/30 hover:bg-white/[0.08]"
                   >
                     <Github className="h-3.5 w-3.5" />
-                    Source Code
+                    {project.sourceButtonLabel || 'GitHub'}
                   </a>
                 </div>
               </div>

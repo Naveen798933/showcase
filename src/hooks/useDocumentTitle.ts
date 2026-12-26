@@ -5,9 +5,9 @@ interface SEOOptions {
   description?: string;
 }
 
-const DEFAULT_TITLE = 'Vanguard — Software Engineering Project Showcase';
+const DEFAULT_TITLE = 'Kota Naveen — Selected Engineering Projects';
 const DEFAULT_DESC =
-  'A curated, recruiter-focused portfolio and project showcase featuring production web applications, interactive 3D experiences, developer tooling, and systems engineering work.';
+  "Kota Naveen's recruiter-focused engineering portfolio showcasing 10 selected full-stack, AI, systems engineering, and interactive frontend projects with live links, source code, and honest scope notes.";
 
 export function useDocumentTitle({ title, description }: SEOOptions) {
   useEffect(() => {

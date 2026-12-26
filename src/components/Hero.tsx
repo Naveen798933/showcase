@@ -67,17 +67,17 @@ export function Hero() {
               data-hero-stagger
               className="font-display text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-6xl xl:text-[4.2rem]"
             >
-              Engineering products with{' '}
-              <span className="text-gradient-accent">precision, motion</span> &amp; measurable craft.
+              Kota Naveen — building{' '}
+              <span className="text-gradient-accent">full-stack, AI &amp; interactive</span> systems.
             </h1>
 
             <p
               data-hero-stagger
               className="mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg"
             >
-              A recruiter-focused showcase of shipped web applications, interactive 3D experiences,
-              developer tools, and design systems — powered by a single typed registry with zero
-              backend overhead.
+              {stats.totalProjects} selected engineering projects spanning EdTech, AI/FinTech,
+              Enterprise Software, Agentic Systems, and Systems Engineering — with actual website
+              screenshots, live links, GitHub source, and honest scope notes.
             </p>
 
             {/* CTAs */}
@@ -92,13 +92,13 @@ export function Hero() {
               </button>
 
               <a
-                href="https://github.com/Naveen798933/showcase"
+                href="https://github.com/Naveen798933"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 py-3 text-sm font-medium text-white backdrop-blur-md transition hover:border-white/30 hover:bg-white/[0.08]"
               >
                 <Sparkles className="h-4 w-4 text-accent-cyan" />
-                View Source
+                GitHub Profile
                 <ArrowUpRight className="h-4 w-4 opacity-70" />
               </a>
             </div>
@@ -113,20 +113,20 @@ export function Hero() {
                   {stats.totalProjects}
                 </p>
                 <p className="mt-1 text-[11px] uppercase tracking-wider text-slate-400">
-                  Shipped Builds
+                  Selected Projects
                 </p>
               </div>
               <div>
                 <p className="font-display text-2xl font-semibold text-accent-cyan sm:text-3xl">
-                  {stats.liveCount}
+                  {stats.featuredCount}
                 </p>
                 <p className="mt-1 text-[11px] uppercase tracking-wider text-slate-400">
-                  Live Demos
+                  Featured Builds
                 </p>
               </div>
               <div>
                 <p className="font-display text-2xl font-semibold text-white sm:text-3xl">
-                  {stats.techCount}+
+                  {stats.techCount}
                 </p>
                 <p className="mt-1 text-[11px] uppercase tracking-wider text-slate-400">
                   Technologies
@@ -172,7 +172,7 @@ export function Hero() {
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
-                        {spotlightProject.category} · {spotlightProject.year}
+                        {spotlightProject.category}
                       </p>
                       <h2 className="mt-1 font-display text-xl font-semibold text-white transition group-hover:text-accent-cyan">
                         {spotlightProject.title}

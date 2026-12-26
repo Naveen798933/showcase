@@ -121,10 +121,10 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
         id: 'action-github',
         group: 'Quick Actions',
         title: 'Open GitHub Profile',
-        subtitle: 'Opens in a new browser tab',
-        keywords: 'github code source repositories',
+        subtitle: 'github.com/Naveen798933 — opens in new tab',
+        keywords: 'github code source repositories naveen',
         action: () => {
-          window.open('https://github.com/Naveen798933/showcase', '_blank', 'noopener,noreferrer');
+          window.open('https://github.com/Naveen798933', '_blank', 'noopener,noreferrer');
           onClose();
         },
       },

@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { FolderSearch, RotateCcw } from 'lucide-react';
+import { FolderSearch, RotateCcw, Star } from 'lucide-react';
 import type { Project } from '../data/projects';
 import { ProjectCard, type ProjectViewMode } from './ProjectCard';
 
@@ -45,15 +45,85 @@ export function ProjectGrid({
     );
   }
 
+  const gridClass =
+    viewMode === 'list'
+      ? 'grid grid-cols-1 gap-4'
+      : 'grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3';
+
+  // When unfiltered in default curated order, clearly separate Featured (7) & Additional (3)
+  if (!isFiltered) {
+    const featured = projects.filter((p) => p.featured);
+    const additional = projects.filter((p) => !p.featured);
+
+    return (
+      <div className="space-y-16">
+        {/* Featured Projects (7) */}
+        <div>
+          <div className="mb-6 flex items-center justify-between border-b border-white/[0.08] pb-3.5">
+            <div className="flex items-center gap-2.5">
+              <Star className="h-4 w-4 fill-accent-cyan text-accent-cyan" aria-hidden="true" />
+              <h3 className="font-display text-xl font-semibold text-white">
+                Featured Projects
+              </h3>
+            </div>
+            <span className="font-mono text-xs text-slate-400">{featured.length} builds</span>
+          </div>
+
+          <motion.div layout className={gridClass}>
+            <AnimatePresence mode="popLayout">
+              {featured.map((project, index) => (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  index={index}
+                  viewMode={viewMode}
+                  onSelectTech={onSelectTech}
+                  featuredLayout={viewMode === 'grid' && index === 0}
+                />
+              ))}
+            </AnimatePresence>
+          </motion.div>
+        </div>
+
+        {/* Additional Projects & Previews (3) */}
+        {additional.length > 0 && (
+          <div>
+            <div className="mb-6 flex items-center justify-between border-b border-white/[0.08] pb-3.5">
+              <div>
+                <h3 className="font-display text-xl font-semibold text-white">
+                  Additional Projects &amp; Previews
+                </h3>
+                <p className="mt-1 text-xs text-slate-400">
+                  Frontend previews, read-only sample catalogs, and local editor prototypes.
+                </p>
+              </div>
+              <span className="font-mono text-xs text-slate-400">
+                {additional.length} projects
+              </span>
+            </div>
+
+            <motion.div layout className={gridClass}>
+              <AnimatePresence mode="popLayout">
+                {additional.map((project, index) => (
+                  <ProjectCard
+                    key={project.id}
+                    project={project}
+                    index={index}
+                    viewMode={viewMode}
+                    onSelectTech={onSelectTech}
+                  />
+                ))}
+              </AnimatePresence>
+            </motion.div>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  // Filtered or custom sorted flat view
   return (
-    <motion.div
-      layout
-      className={
-        viewMode === 'list'
-          ? 'grid grid-cols-1 gap-4'
-          : 'grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3'
-      }
-    >
+    <motion.div layout className={gridClass}>
       <AnimatePresence mode="popLayout">
         {projects.map((project, index) => (
           <ProjectCard
@@ -62,9 +132,6 @@ export function ProjectGrid({
             index={index}
             viewMode={viewMode}
             onSelectTech={onSelectTech}
-            featuredLayout={
-              viewMode === 'grid' && !isFiltered && index === 0 && project.featured && projects.length > 2
-            }
           />
         ))}
       </AnimatePresence>

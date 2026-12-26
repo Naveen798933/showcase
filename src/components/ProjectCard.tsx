@@ -1,7 +1,7 @@
 import { forwardRef, useCallback, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Github, Star } from 'lucide-react';
+import { ArrowUpRight, Github, Info, Star } from 'lucide-react';
 import { resolveAssetUrl, type Project } from '../data/projects';
 import { StatusBadge } from './StatusBadge';
 
@@ -29,7 +29,7 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(function Pr
   }, []);
 
   const isList = viewMode === 'list';
-  const visibleTech = project.techStack.slice(0, isList ? 5 : featuredLayout ? 5 : 4);
+  const visibleTech = project.techStack.slice(0, isList ? 5 : featuredLayout ? 6 : 4);
   const extraTechCount = Math.max(0, project.techStack.length - visibleTech.length);
 
   return (
@@ -41,7 +41,7 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(function Pr
       exit={{ opacity: 0, scale: 0.96 }}
       transition={{
         duration: 0.36,
-        delay: Math.min(index * 0.04, 0.2),
+        delay: Math.min(index * 0.04, 0.24),
         ease: [0.22, 1, 0.36, 1],
       }}
       onMouseMove={handleMouseMove}
@@ -65,7 +65,7 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(function Pr
         className="pointer-events-none absolute inset-0 rounded-2xl bg-radial-glow opacity-0 transition-opacity duration-300 group-hover:opacity-100"
       />
 
-      {/* Thumbnail */}
+      {/* Thumbnail — actual 16:10 website screenshot */}
       <Link
         to={`/projects/${project.id}`}
         className={`relative block shrink-0 overflow-hidden bg-obsidian-900 ${
@@ -79,17 +79,18 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(function Pr
       >
         <img
           src={resolveAssetUrl(project.thumbnail)}
-          alt={`${project.title} preview screenshot`}
+          alt={project.imageAlt}
           loading={index < 3 ? 'eager' : 'lazy'}
-          className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.045]"
+          decoding="async"
+          className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.035]"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian-950/80 via-obsidian-950/10 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian-950/75 via-obsidian-950/10 to-transparent" />
 
         {/* Top badges */}
-        <div className="absolute left-3 right-3 top-3 flex items-center justify-between gap-2">
+        <div className="absolute left-3 right-3 top-3 flex flex-wrap items-center justify-between gap-2">
           <StatusBadge status={project.status} />
           {project.featured && (
-            <span className="inline-flex items-center gap-1 rounded-full border border-accent-cyan/30 bg-obsidian-950/75 px-2.5 py-0.5 text-[11px] font-medium text-accent-cyan backdrop-blur-md">
+            <span className="inline-flex items-center gap-1 rounded-full border border-accent-cyan/35 bg-obsidian-950/80 px-2.5 py-0.5 text-[11px] font-medium text-accent-cyan backdrop-blur-md">
               <Star className="h-3 w-3 fill-accent-cyan" />
               Featured
             </span>
@@ -99,7 +100,7 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(function Pr
         {/* Category pill bottom left */}
         {!isList && (
           <div className="absolute bottom-3 left-3">
-            <span className="rounded-full border border-white/10 bg-obsidian-950/75 px-2.5 py-1 text-[11px] font-medium text-slate-200 backdrop-blur-md">
+            <span className="rounded-full border border-white/10 bg-obsidian-950/80 px-2.5 py-1 text-[11px] font-medium text-slate-200 backdrop-blur-md">
               {project.category}
             </span>
           </div>
@@ -112,19 +113,19 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(function Pr
           isList
             ? 'sm:justify-between'
             : featuredLayout
-              ? 'lg:col-span-5 lg:justify-between lg:p-8'
+              ? 'lg:col-span-5 lg:justify-between lg:p-7'
               : ''
         }`}
       >
         <div>
           <div className="flex items-start justify-between gap-3">
-            <div>
+            <div className="min-w-0">
               {isList && (
                 <p className="mb-1 font-mono text-[11px] uppercase tracking-wider text-slate-400">
-                  {project.category} · {project.year}
+                  {project.category}
                 </p>
               )}
-              <Link to={`/projects/${project.id}`} className="group/title">
+              <Link to={`/projects/${project.id}`} className="group/title block">
                 <h3
                   className={`font-display font-semibold tracking-tight text-white transition group-hover/title:text-accent-cyan ${
                     featuredLayout && !isList ? 'text-2xl sm:text-[1.75rem]' : 'text-xl'
@@ -133,16 +134,15 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(function Pr
                   {project.title}
                 </h3>
               </Link>
+              <p className="mt-1 text-xs font-medium text-accent-cyan/90">{project.subtitle}</p>
             </div>
-            {!isList && (
-              <span className="shrink-0 font-mono text-xs text-slate-500">{project.year}</span>
-            )}
+            <span className="shrink-0 font-mono text-xs text-slate-500">
+              {String(project.order).padStart(2, '0')}
+            </span>
           </div>
 
-          <p className="mt-2.5 text-sm leading-relaxed text-slate-400">
-            {featuredLayout && !isList
-              ? project.description.slice(0, 175) + (project.description.length > 175 ? '…' : '')
-              : project.tagline}
+          <p className="mt-3 text-sm leading-relaxed text-slate-300/90">
+            {featuredLayout && !isList ? project.description : project.description}
           </p>
 
           {/* Tech stack pills (clickable to filter) */}
@@ -173,39 +173,43 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(function Pr
               </span>
             )}
           </div>
+
+          {/* Subtle honest scope note */}
+          <p className="mt-4 flex items-start gap-1.5 text-[11px] leading-relaxed text-slate-400">
+            <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-500" aria-hidden="true" />
+            <span className="line-clamp-2">{project.scopeNote}</span>
+          </p>
         </div>
 
-        {/* Footer actions */}
-        <div className="mt-6 flex items-center justify-between gap-3 border-t border-white/[0.06] pt-4">
-          <Link
-            to={`/projects/${project.id}`}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-white transition hover:text-accent-cyan"
-          >
-            Case Study
-            <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </Link>
-
-          <div className="flex items-center gap-2">
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`View ${project.title} source code on GitHub (opens in new tab)`}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-slate-300 transition hover:border-white/25 hover:bg-white/[0.08] hover:text-white"
-            >
-              <Github className="h-3.5 w-3.5" />
-            </a>
+        {/* Footer actions — View Project + GitHub opening in new tabs */}
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-2.5 border-t border-white/[0.07] pt-4">
+          <div className="flex flex-wrap items-center gap-2">
             <a
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Open ${project.title} live demo (opens in new tab)`}
-              className="inline-flex items-center gap-1 rounded-full border border-accent-cyan/25 bg-accent-cyan/10 px-3 py-1.5 text-xs font-medium text-accent-cyan transition hover:border-accent-cyan/50 hover:bg-accent-cyan/20"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-obsidian-950 transition hover:bg-slate-200"
             >
-              Live
-              <ArrowUpRight className="h-3 w-3" />
+              {project.viewButtonLabel || 'View Project'}
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+            <a
+              href={project.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-slate-200 transition hover:border-white/30 hover:bg-white/[0.08] hover:text-white"
+            >
+              <Github className="h-3.5 w-3.5" />
+              {project.sourceButtonLabel || 'GitHub'}
             </a>
           </div>
+
+          <Link
+            to={`/projects/${project.id}`}
+            className="text-xs font-medium text-slate-400 transition hover:text-accent-cyan"
+          >
+            Details →
+          </Link>
         </div>
       </div>
     </motion.article>

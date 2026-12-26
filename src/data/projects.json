@@ -1,0 +1,329 @@
+{
+  "owner": "Kota Naveen",
+  "portfolioTitle": "Selected Engineering Projects",
+  "version": 1,
+  "projectCount": 10,
+  "featuredCount": 7,
+  "dataMode": "static",
+  "projects": [
+    {
+      "id": "python-mama",
+      "title": "Python Mama",
+      "subtitle": "Full-stack learning, coding practice & career platform",
+      "category": "Full Stack / EdTech",
+      "featured": true,
+      "status": "Live platform",
+      "description": "A Python learning platform for Telugu-speaking students, combining structured lessons, quizzes, coding practice, learning progress and a career opportunities hub in a single experience.",
+      "technologies": [
+        "React",
+        "TypeScript",
+        "Node.js",
+        "Express",
+        "Supabase / PostgreSQL",
+        "Vite",
+        "GSAP",
+        "Three.js"
+      ],
+      "highlights": [
+        "Day-wise learning content and coding practice",
+        "Quiz, XP, streak and certification workflows",
+        "Admin content publishing and career listings"
+      ],
+      "liveUrl": "https://python-mama.vercel.app/",
+      "repoUrl": "https://github.com/Naveen798933/Bio_Link",
+      "screenshotUrl": "https://python-mama.vercel.app/",
+      "scopeNote": "Public learning site is accessible. Authenticated, grading and administrative flows are not exhaustively verified in this capture.",
+      "order": 1,
+      "image": "assets/projects/python-mama.jpg",
+      "imageAlt": "Actual screenshot of the Python Mama public website or demo",
+      "viewButtonLabel": "View Project",
+      "sourceButtonLabel": "GitHub"
+    },
+    {
+      "id": "revive-ai",
+      "title": "Revive AI",
+      "subtitle": "AI-assisted revenue recovery platform",
+      "category": "AI / FinTech",
+      "featured": true,
+      "status": "Hackathon demo",
+      "description": "An AI-assisted revenue recovery prototype that analyzes failed-payment scenarios, ranks recovery opportunities and visualizes a controlled multi-agent recovery workflow with explainable decisions and audit trails.",
+      "technologies": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Prisma",
+        "SQLite",
+        "Recharts"
+      ],
+      "highlights": [
+        "Failed-payment scenario simulator",
+        "Recovery policy and multi-agent decision workflow",
+        "Revenue analytics and audit visibility"
+      ],
+      "liveUrl": "https://razorpay-project-black.vercel.app/",
+      "repoUrl": "https://github.com/Naveen798933/razorpay_project",
+      "screenshotUrl": "https://razorpay-project-black.vercel.app/dashboard",
+      "scopeNote": "Hackathon demo. Dashboard financial values are illustrative or seeded, not evidence of actual recovered revenue.",
+      "order": 2,
+      "image": "assets/projects/revive-ai.jpg",
+      "imageAlt": "Actual screenshot of the Revive AI public website or demo",
+      "viewButtonLabel": "View Project",
+      "sourceButtonLabel": "GitHub"
+    },
+    {
+      "id": "resolve-ai",
+      "title": "ResolveAI",
+      "subtitle": "Enterprise exception resolution workbench",
+      "category": "AI / Enterprise Software",
+      "featured": true,
+      "status": "Assessment demo",
+      "description": "A governed exception-resolution workbench for invoice and procurement scenarios that combines source-grounded AI explanations, deterministic policy checks and human approval workflows.",
+      "technologies": [
+        "React",
+        "TypeScript",
+        "FastAPI",
+        "Python",
+        "SQLite",
+        "Tailwind CSS",
+        "Pydantic"
+      ],
+      "highlights": [
+        "Exception triage and evidence inspection",
+        "Confidence-based policy gating",
+        "Human review and audit-friendly resolution"
+      ],
+      "liveUrl": "https://supervity-two.vercel.app/",
+      "repoUrl": "https://github.com/Naveen798933/supervity",
+      "screenshotUrl": "https://supervity-two.vercel.app/",
+      "scopeNote": "Assessment demonstration using example enterprise data; not a live corporate ERP integration.",
+      "order": 3,
+      "image": "assets/projects/resolve-ai.jpg",
+      "imageAlt": "Actual screenshot of the ResolveAI public website or demo",
+      "viewButtonLabel": "View Project",
+      "sourceButtonLabel": "GitHub"
+    },
+    {
+      "id": "synapse-virtual-company",
+      "title": "Synapse — Virtual Company",
+      "subtitle": "Multi-agent AI software engineering workspace",
+      "category": "AI / Agentic Systems",
+      "featured": true,
+      "status": "Live prototype",
+      "description": "A virtual software organization prototype that represents product ideas, AI-agent squads, engineering tasks and coordinated development workflows in a unified workspace.",
+      "technologies": [
+        "Node.js",
+        "JavaScript",
+        "SQLite",
+        "PostgreSQL",
+        "Redis",
+        "BullMQ"
+      ],
+      "highlights": [
+        "AI employee and task-board visualization",
+        "Multi-agent coordination architecture",
+        "Product idea and software delivery workflow"
+      ],
+      "liveUrl": "https://virtual-company-backend.onrender.com/",
+      "repoUrl": "https://github.com/Naveen798933/Virtual-Company",
+      "screenshotUrl": "https://virtual-company-backend.onrender.com/",
+      "scopeNote": "Public prototype UI is accessible; autonomous production deployment and external model providers have not been independently validated.",
+      "order": 4,
+      "image": "assets/projects/synapse-virtual-company.jpg",
+      "imageAlt": "Actual screenshot of the Synapse — Virtual Company public website or demo",
+      "viewButtonLabel": "View Project",
+      "sourceButtonLabel": "GitHub"
+    },
+    {
+      "id": "workload-monitoring",
+      "title": "Workload Monitoring",
+      "subtitle": "Distributed systems simulation & observability dashboard",
+      "category": "Python / Systems Engineering",
+      "featured": true,
+      "status": "Live dashboard",
+      "description": "A Python-based workload simulation and monitoring engine for modeling resource usage, queuing performance and system metrics, with a dashboard and Prometheus-compatible observability.",
+      "technologies": [
+        "Python",
+        "NumPy",
+        "Pandas",
+        "Prometheus",
+        "Grafana",
+        "Matplotlib",
+        "Pytest"
+      ],
+      "highlights": [
+        "Dynamic workload generation",
+        "Resource and queuing performance modeling",
+        "Monitoring metrics and visualization"
+      ],
+      "liveUrl": "https://workload-monitoring.onrender.com/",
+      "repoUrl": "https://github.com/Naveen798933/workload_monitoring",
+      "screenshotUrl": "https://workload-monitoring.onrender.com/",
+      "scopeNote": "Live visualization and health endpoint were reachable; dashboard simulation does not claim production traffic monitoring.",
+      "order": 5,
+      "image": "assets/projects/workload-monitoring.jpg",
+      "imageAlt": "Actual screenshot of the Workload Monitoring public website or demo",
+      "viewButtonLabel": "View Project",
+      "sourceButtonLabel": "GitHub"
+    },
+    {
+      "id": "apexsports",
+      "title": "ApexSports",
+      "subtitle": "Interactive sports hall booking system",
+      "category": "Frontend / Interactive UI",
+      "featured": true,
+      "status": "Interactive prototype",
+      "description": "A responsive sports-facility booking prototype featuring interactive 3D court previews, time-slot selection, booking management and QR-pass workflows.",
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Bootstrap",
+        "Three.js",
+        "Chart.js",
+        "QRCode.js"
+      ],
+      "highlights": [
+        "3D court and facility previews",
+        "Interactive slot booking and mock approvals",
+        "QR-pass and dashboard workflows"
+      ],
+      "liveUrl": "https://naveen798933.github.io/PLAYGROUND-BOOKING-SYSTEM/",
+      "repoUrl": "https://github.com/Naveen798933/PLAYGROUND-BOOKING-SYSTEM",
+      "screenshotUrl": "https://naveen798933.github.io/PLAYGROUND-BOOKING-SYSTEM/",
+      "scopeNote": "Browser-based interactive prototype with local state and illustrative bookings, not a connected sports-facility reservation service.",
+      "order": 6,
+      "image": "assets/projects/apexsports.jpg",
+      "imageAlt": "Actual screenshot of the ApexSports public website or demo",
+      "viewButtonLabel": "View Project",
+      "sourceButtonLabel": "GitHub"
+    },
+    {
+      "id": "nbs-tech-solutions",
+      "title": "NBS Tech Solutions",
+      "subtitle": "Technology studio portfolio and project showcase",
+      "category": "Frontend / Professional Website",
+      "featured": true,
+      "status": "Live website",
+      "description": "A modern team portfolio for a technology studio, presenting engineering specialties, service offerings, team profiles and interactive project case studies.",
+      "technologies": [
+        "Next.js",
+        "TypeScript",
+        "React",
+        "Tailwind CSS",
+        "Framer Motion",
+        "Nodemailer"
+      ],
+      "highlights": [
+        "Team profiles and interactive project showcase",
+        "Responsive layouts and motion design",
+        "Contact and inquiry workflow"
+      ],
+      "liveUrl": "https://nbs-drab.vercel.app/",
+      "repoUrl": "https://github.com/Naveen798933/NBS-TECH-SOLUTIONS",
+      "screenshotUrl": "https://nbs-drab.vercel.app/",
+      "scopeNote": "Team project. Do not represent all team members' work as individual contributions. Contact submission was not tested.",
+      "order": 7,
+      "image": "assets/projects/nbs-tech-solutions.jpg",
+      "imageAlt": "Actual screenshot of the NBS Tech Solutions public website or demo",
+      "viewButtonLabel": "View Project",
+      "sourceButtonLabel": "GitHub"
+    },
+    {
+      "id": "skilltrix",
+      "title": "SkillTrix",
+      "subtitle": "Education platform prototype",
+      "category": "Full Stack / EdTech",
+      "featured": false,
+      "status": "Frontend preview",
+      "description": "An EdTech platform prototype presenting course discovery, learner dashboards, quiz workflows, certificate verification and progress tracking.",
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Node.js",
+        "Express",
+        "Firebase",
+        "Socket.io"
+      ],
+      "highlights": [
+        "Course catalog and learner-facing interface",
+        "Quiz and certification workflows",
+        "Backend architecture for authentication and live features"
+      ],
+      "liveUrl": "https://skilltrix.vercel.app/",
+      "repoUrl": "https://github.com/Naveen798933/skilltrix",
+      "screenshotUrl": "https://skilltrix.vercel.app/",
+      "scopeNote": "Public frontend is deployed. The live backend, payments and account-dependent workflows are not verified.",
+      "order": 8,
+      "image": "assets/projects/skilltrix.jpg",
+      "imageAlt": "Actual screenshot of the SkillTrix public website or demo",
+      "viewButtonLabel": "View Project",
+      "sourceButtonLabel": "GitHub"
+    },
+    {
+      "id": "rythunest",
+      "title": "RythuNest",
+      "subtitle": "Farm-to-buyer marketplace prototype",
+      "category": "Full Stack / AgriTech",
+      "featured": false,
+      "status": "Read-only demo",
+      "description": "A farmer-to-buyer marketplace concept with retail and wholesale produce discovery, category and location filters, inventory details and planned delivery workflows.",
+      "technologies": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Prisma",
+        "Firebase",
+        "MongoDB"
+      ],
+      "highlights": [
+        "Retail and wholesale catalog exploration",
+        "Location and category filtering",
+        "Clearly labelled sample catalog for recruiters"
+      ],
+      "liveUrl": "https://rythu-nest.vercel.app/?demo=1",
+      "repoUrl": "https://github.com/Naveen798933/RythuNest",
+      "screenshotUrl": "https://rythu-nest.vercel.app/?demo=1",
+      "scopeNote": "Read-only sample catalog. The live marketplace database is unavailable; demo orders and payments are disabled.",
+      "order": 9,
+      "image": "assets/projects/rythunest.jpg",
+      "imageAlt": "Actual screenshot of the RythuNest public website or demo",
+      "viewButtonLabel": "View Project",
+      "sourceButtonLabel": "GitHub"
+    },
+    {
+      "id": "logicveda",
+      "title": "LogicVeda",
+      "subtitle": "Real-time document collaboration platform",
+      "category": "Full Stack / Collaborative Systems",
+      "featured": false,
+      "status": "Local editor preview",
+      "description": "A collaborative document-workspace project with a full-stack architecture for rich editing, conflict-free synchronization, permissions, presence and document management.",
+      "technologies": [
+        "React",
+        "TypeScript",
+        "Tiptap",
+        "Yjs",
+        "Socket.io",
+        "Node.js",
+        "MongoDB",
+        "Redis"
+      ],
+      "highlights": [
+        "Public browser-only editor preview",
+        "CRDT-based collaboration architecture in the source repository",
+        "Document access and version-history design"
+      ],
+      "liveUrl": "https://naveen798933.github.io/login-Veda-project-1/",
+      "repoUrl": "https://github.com/Naveen798933/login-Veda-project-1",
+      "screenshotUrl": "https://naveen798933.github.io/login-Veda-project-1/",
+      "scopeNote": "The public demo supports local editing only; multi-user synchronization, authentication and persistent document features require the backend.",
+      "order": 10,
+      "image": "assets/projects/logicveda.jpg",
+      "imageAlt": "Actual screenshot of the LogicVeda public website or demo",
+      "viewButtonLabel": "View Project",
+      "sourceButtonLabel": "GitHub"
+    }
+  ]
+}

@@ -73,7 +73,7 @@ export function ContactSection() {
                   Email
                 </a>
                 <a
-                  href="https://github.com/example"
+                  href="https://github.com/Naveen798933"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2.5 text-xs font-medium text-white transition hover:border-white/30 hover:bg-white/[0.08]"

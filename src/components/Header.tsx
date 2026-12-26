@@ -118,20 +118,13 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
               }
             }}
             className="group flex items-center gap-2.5 text-sm font-semibold tracking-tight text-white"
-            aria-label="Vanguard home"
+            aria-label="Kota Naveen portfolio home"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] transition group-hover:border-accent-cyan/40 group-hover:bg-accent-cyan/10">
-              <svg
-                viewBox="0 0 24 24"
-                className="h-4 w-4 text-accent-cyan transition-transform duration-300 group-hover:scale-110"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path d="M4 5l8 15 8-15h-3.6L12 13.4 7.6 5H4z" />
-              </svg>
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] font-display text-xs font-bold text-accent-cyan transition group-hover:border-accent-cyan/40 group-hover:bg-accent-cyan/10">
+              KN
             </span>
             <span className="font-display text-base tracking-tight">
-              Vanguard<span className="text-accent-cyan">.</span>
+              Kota Naveen<span className="text-accent-cyan">.</span>
             </span>
           </Link>
 
@@ -180,7 +173,7 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
             </button>
 
             <a
-              href="https://github.com/Naveen798933/showcase"
+              href="https://github.com/Naveen798933"
               target="_blank"
               rel="noopener noreferrer"
               className="hidden items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-obsidian-950 transition hover:bg-slate-200 md:inline-flex"
@@ -235,12 +228,12 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
                 Quick jump (⌘K)
               </button>
               <a
-                href="https://github.com/Naveen798933/showcase"
+                href="https://github.com/Naveen798933"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-full bg-white px-5 py-3 text-sm font-semibold text-obsidian-950"
               >
-                GitHub Repository
+                GitHub Profile
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             </nav>

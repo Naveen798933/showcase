@@ -1,23 +1,22 @@
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { LayoutGrid, List, RotateCcw, Search, SlidersHorizontal, Star, X } from 'lucide-react';
-import type { ProjectCategory, ProjectStatus } from '../data/projects';
 import type { ProjectViewMode } from './ProjectCard';
 
-export type SortOption = 'featured' | 'newest' | 'title';
+export type SortOption = 'featured' | 'order' | 'title';
 
 interface ProjectFiltersProps {
   searchQuery: string;
   onSearchChange: (value: string) => void;
-  categories: ProjectCategory[];
-  selectedCategory: ProjectCategory | 'All';
-  onCategoryChange: (category: ProjectCategory | 'All') => void;
-  statuses: ProjectStatus[];
-  selectedStatus: ProjectStatus | 'All';
-  onStatusChange: (status: ProjectStatus | 'All') => void;
+  categories: string[];
+  selectedCategory: string;
+  onCategoryChange: (category: string) => void;
+  statuses: string[];
+  selectedStatus: string;
+  onStatusChange: (status: string) => void;
   technologies: string[];
-  selectedTech: string | 'All';
-  onTechChange: (tech: string | 'All') => void;
+  selectedTech: string;
+  onTechChange: (tech: string) => void;
   featuredOnly: boolean;
   onFeaturedToggle: () => void;
   sortBy: SortOption;
@@ -75,7 +74,7 @@ export function ProjectFilters({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  const allCategoryTabs: Array<ProjectCategory | 'All'> = ['All', ...categories];
+  const allCategoryTabs: string[] = ['All', ...categories];
 
   return (
     <div className="glass-panel rounded-2xl p-4 sm:p-5">
@@ -118,7 +117,7 @@ export function ProjectFilters({
 
           <select
             value={selectedStatus}
-            onChange={(e) => onStatusChange(e.target.value as ProjectStatus | 'All')}
+            onChange={(e) => onStatusChange(e.target.value)}
             aria-label="Filter by development status"
             className="rounded-xl border border-white/10 bg-obsidian-950/70 px-3 py-2 text-xs font-medium text-slate-200 transition hover:border-white/20 focus:border-accent-cyan/60 focus:outline-none"
           >
@@ -150,8 +149,7 @@ export function ProjectFilters({
             aria-label="Sort projects"
             className="rounded-xl border border-white/10 bg-obsidian-950/70 px-3 py-2 text-xs font-medium text-slate-200 transition hover:border-white/20 focus:border-accent-cyan/60 focus:outline-none"
           >
-            <option value="featured">Sort: Featured</option>
-            <option value="newest">Sort: Newest</option>
+            <option value="featured">Sort: Curated Order</option>
             <option value="title">Sort: A – Z</option>
           </select>
 

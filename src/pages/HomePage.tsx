@@ -5,8 +5,6 @@ import {
   getAllStatuses,
   getAllTechnologies,
   projects,
-  type ProjectCategory,
-  type ProjectStatus,
 } from '../data/projects';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { Hero } from '../components/Hero';
@@ -19,15 +17,15 @@ import { ContactSection } from '../components/ContactSection';
 
 export function HomePage() {
   useDocumentTitle({
-    title: 'Vanguard — Software Engineering Project Showcase',
+    title: 'Kota Naveen — Selected Engineering Projects',
     description:
-      'Explore shipped web applications, interactive 3D experiences, developer tools, and design systems driven by a centralized TypeScript registry.',
+      'Explore 7 featured engineering projects and 3 additional previews across Full Stack, AI/FinTech, Enterprise Software, Systems Engineering, and Interactive UI.',
   });
 
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<ProjectCategory | 'All'>('All');
-  const [selectedStatus, setSelectedStatus] = useState<ProjectStatus | 'All'>('All');
-  const [selectedTech, setSelectedTech] = useState<string | 'All'>('All');
+  const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [selectedStatus, setSelectedStatus] = useState<string>('All');
+  const [selectedTech, setSelectedTech] = useState<string>('All');
   const [featuredOnly, setFeaturedOnly] = useState(false);
   const [sortBy, setSortBy] = useState<SortOption>('featured');
   const [viewMode, setViewMode] = useState<ProjectViewMode>('grid');
@@ -55,10 +53,11 @@ export function HomePage() {
       if (query) {
         const haystack = [
           project.title,
-          project.tagline,
+          project.subtitle,
           project.description,
           project.category,
           project.status,
+          project.scopeNote,
           ...project.techStack,
           ...project.features,
         ]
@@ -71,14 +70,11 @@ export function HomePage() {
     });
 
     return [...filtered].sort((a, b) => {
-      if (sortBy === 'featured') {
-        if (a.featured !== b.featured) return a.featured ? -1 : 1;
-        return Number(b.year) - Number(a.year) || a.title.localeCompare(b.title);
+      if (sortBy === 'title') {
+        return a.title.localeCompare(b.title);
       }
-      if (sortBy === 'newest') {
-        return Number(b.year) - Number(a.year) || a.title.localeCompare(b.title);
-      }
-      return a.title.localeCompare(b.title);
+      // Curated order from projects.json (featured 1–7, additional 8–10)
+      return a.order - b.order;
     });
   }, [searchQuery, selectedCategory, selectedStatus, selectedTech, featuredOnly, sortBy]);
 
@@ -111,18 +107,22 @@ export function HomePage() {
           <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent-cyan">
-                Selected Work
+                Single Source of Truth · projects.json
               </p>
               <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-                Project Showcase
+                Selected Engineering Projects
               </h2>
             </div>
             <p className="max-w-md text-sm text-slate-400">
-              Filter by category, status, or technology stack — or press{' '}
+              Filter by category, status, or tech stack — or press{' '}
               <kbd className="rounded border border-white/15 bg-white/[0.05] px-1.5 py-0.5 font-mono text-[11px] text-slate-300">
                 /
               </kbd>{' '}
-              to search instantly.
+              to search,{' '}
+              <kbd className="rounded border border-white/15 bg-white/[0.05] px-1.5 py-0.5 font-mono text-[11px] text-slate-300">
+                ⌘K
+              </kbd>{' '}
+              to quick-jump.
             </p>
           </div>
 
