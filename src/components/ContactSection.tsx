@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail } from 'lucide-react';
 
-const EMAIL = 'naveenkota68@gmail.com';
+const EMAIL = 'naveenwebdeveloper30@gmail.com';
 
 export function ContactSection() {
   const [copied, setCopied] = useState(false);

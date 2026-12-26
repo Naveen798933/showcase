@@ -29,7 +29,7 @@ interface PaletteItem {
   action: () => void;
 }
 
-const EMAIL = 'naveenkota68@gmail.com';
+const EMAIL = 'naveenwebdeveloper30@gmail.com';
 
 export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
   const [query, setQuery] = useState('');

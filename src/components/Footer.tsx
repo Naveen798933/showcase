@@ -35,7 +35,7 @@ export function Footer() {
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a
-              href="mailto:naveenkota68@gmail.com?subject=Interview%20opportunity"
+              href="mailto:naveenwebdeveloper30@gmail.com?subject=Interview%20opportunity"
               className="rounded-full bg-obsidian-950 px-6 py-3 text-sm font-semibold text-white transition hover:brightness-125"
             >
               Invite me to interview
