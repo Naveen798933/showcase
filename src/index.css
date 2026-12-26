@@ -158,3 +158,6 @@
 /* hover preview: the screenshot pans down and zooms */
 .shot-pan { object-position: top; transition: object-position 3.5s ease, transform 3.5s ease; }
 .group:hover .shot-pan, .group:focus-visible .shot-pan { object-position: bottom; transform: scale(1.12); transform-origin: bottom; }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

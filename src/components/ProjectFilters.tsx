@@ -174,7 +174,7 @@ export function ProjectFilters({
         <div
           role="group"
           aria-label="Filter projects by category"
-          className="flex flex-wrap items-center gap-1.5"
+          className="no-scrollbar flex min-w-0 items-center gap-1.5 overflow-x-auto md:flex-wrap md:overflow-visible"
         >
           {allCategoryTabs.map((category) => {
             const isActive = selectedCategory === category;
@@ -184,7 +184,7 @@ export function ProjectFilters({
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => onCategoryChange(category)}
-                className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
+                className={`relative shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
                   isActive ? 'text-obsidian-950' : 'text-slate-300 hover:bg-white/[0.06] hover:text-white'
                 }`}
               >

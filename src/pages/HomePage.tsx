@@ -119,7 +119,7 @@ export function HomePage() {
           <div data-reveal className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent-cyan">
-                Single Source of Truth · projects.json
+                My work
               </p>
               <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-white sm:text-5xl">
                 Selected Engineering Projects

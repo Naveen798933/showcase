@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Github } from 'lucide-react';
-import { getShowcaseStats, projectManifest } from '../data/projects';
+import { getShowcaseStats, projectManifest, resolveAssetUrl } from '../data/projects';
 
 export function Footer() {
   const stats = getShowcaseStats();
@@ -9,6 +9,47 @@ export function Footer() {
   return (
     <footer className="border-t border-white/[0.07] bg-obsidian-950">
       <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
+        <div className="mb-12 rounded-3xl bg-[#F6F2EA] p-6 text-obsidian-950 sm:p-10">
+          <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">Why hire me?</h2>
+          <p className="mt-4 max-w-3xl text-base leading-relaxed sm:text-lg">
+            I don&apos;t stop at tutorials. I build complete products, put them online and share the code,
+            so you can judge my work before we even speak.
+          </p>
+          <ul className="mt-6 grid gap-5 text-sm leading-relaxed sm:grid-cols-3">
+            <li>
+              <strong className="block font-display text-lg">I ship</strong>
+              {stats.totalProjects} projects here, each with a live link you can open today.
+            </li>
+            <li>
+              <strong className="block font-display text-lg">I work end to end</strong>
+              React, Next.js, TypeScript, Node.js, Python and databases, from screen to server.
+            </li>
+            <li>
+              <strong className="block font-display text-lg">I am honest about scope</strong>
+              Demos and prototypes are labelled as such. What you read is what I built.
+            </li>
+          </ul>
+          <p className="mt-6 max-w-3xl text-base font-semibold leading-relaxed">
+            Give me a junior role and real problems. I will learn your stack quickly, ask good questions and
+            take ownership of what I deliver.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a
+              href="mailto:naveenkota68@gmail.com?subject=Interview%20opportunity"
+              className="rounded-full bg-obsidian-950 px-6 py-3 text-sm font-semibold text-white transition hover:brightness-125"
+            >
+              Invite me to interview
+            </a>
+            <a
+              href={resolveAssetUrl('Kota-Naveen-Resume.pdf')}
+              download
+              className="rounded-full border border-obsidian-950/30 px-6 py-3 text-sm font-semibold transition hover:bg-obsidian-950/5"
+            >
+              Download resume
+            </a>
+          </div>
+        </div>
+
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
           <div>
             <Link to="/" className="font-display text-lg font-semibold tracking-tight text-white">
@@ -16,11 +57,7 @@ export function Footer() {
               <span className="text-accent-cyan">.</span>
             </Link>
             <p className="mt-2 max-w-md text-sm text-slate-400">
-              100% static, frontend-only project showcase powered by{' '}
-              <code className="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-xs text-accent-cyan">
-                src/data/projects.json
-              </code>
-              . No database, backend, CMS, or admin dashboard.
+              Software Engineer and Full Stack Developer, Vijayawada.
             </p>
           </div>
 
