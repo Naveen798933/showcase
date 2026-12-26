@@ -15,6 +15,7 @@ import { TechMarquee } from '../components/TechMarquee';
 import { ProjectFilters, type SortOption } from '../components/ProjectFilters';
 import { ProjectGrid } from '../components/ProjectGrid';
 import type { ProjectViewMode } from '../components/ProjectCard';
+import { AboutMe } from '../components/AboutMe';
 import { AboutSection } from '../components/AboutSection';
 import { ContactSection } from '../components/ContactSection';
 
@@ -173,6 +174,7 @@ export function HomePage() {
         </div>
       </section>
 
+      <AboutMe />
       <AboutSection />
       <ContactSection />
     </motion.div>

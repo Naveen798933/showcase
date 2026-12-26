@@ -1,0 +1,83 @@
+import { Briefcase, Download, GraduationCap, MapPin } from 'lucide-react';
+import { resolveAssetUrl } from '../data/projects';
+
+const skills = [
+  ['Frontend', 'React · Next.js · TypeScript · Tailwind CSS · Three.js · GSAP'],
+  ['Backend', 'Node.js · Express · REST APIs · JWT · RBAC · BullMQ'],
+  ['Data', 'PostgreSQL · MongoDB · MySQL · Redis · Supabase · Firebase'],
+  ['AI & Cloud', 'LLM APIs · Multi-agent orchestration · Docker · Vercel · Render'],
+];
+
+const interns = ['Slash Mark IT Solutions', 'Infobyte', 'Querylyn Technologies', 'Cognifyz Technologies', 'BIST Technologies'];
+
+const box = 'rounded-3xl p-6 sm:p-8 transition-transform duration-300 hover:-translate-y-1';
+
+export function AboutMe() {
+  return (
+    <section id="about" className="relative py-20 sm:py-28">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <h2 data-reveal className="font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
+          About <span className="text-gradient-accent">me</span>
+        </h2>
+
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div data-reveal className="overflow-hidden rounded-3xl lg:row-span-2">
+            <img
+              src={resolveAssetUrl('assets/naveen-kota.jpg')}
+              alt="Kota Naveen"
+              loading="lazy"
+              className="h-full max-h-[520px] w-full object-cover object-top lg:max-h-none"
+            />
+          </div>
+
+          <div data-reveal className={`${box} bg-accent-violet text-white lg:col-span-2`}>
+            <h3 className="font-display text-2xl font-bold sm:text-3xl">Software Engineer · Full Stack Developer</h3>
+            <p className="mt-4 leading-relaxed">
+              Final-year B.Tech Computer Science student (2027) building full-stack web applications with
+              React, Next.js, TypeScript, Node.js and Python.
+            </p>
+            <a
+              href={resolveAssetUrl('Kota-Naveen-Resume.pdf')}
+              download
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent-cyan px-6 py-3 text-sm font-semibold text-obsidian-950 transition hover:brightness-110"
+            >
+              <Download className="h-4 w-4" aria-hidden="true" />
+              Download resume
+            </a>
+          </div>
+
+          <div data-reveal className={`${box} bg-accent-coral text-obsidian-950`}>
+            <GraduationCap className="h-8 w-8" aria-hidden="true" />
+            <p className="mt-4 font-display text-xl font-bold">B.Tech CSE, 2023–2027</p>
+            <p className="mt-2 text-sm">MVR College of Engineering and Technology, Paritala</p>
+            <p className="mt-4 flex items-center gap-1.5 text-sm font-semibold">
+              <MapPin className="h-4 w-4" aria-hidden="true" /> Vijayawada, Andhra Pradesh
+            </p>
+          </div>
+
+          <div data-reveal className={`${box} bg-[#F6F2EA] text-obsidian-950 lg:col-span-2`}>
+            <p className="font-display text-xl font-bold">Skills</p>
+            <dl className="mt-4 space-y-3 text-sm">
+              {skills.map(([group, list]) => (
+                <div key={group}>
+                  <dt className="font-mono text-xs uppercase tracking-wider text-accent-violet">{group}</dt>
+                  <dd className="mt-0.5">{list}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <div data-reveal className={`${box} bg-accent-cyan text-obsidian-950`}>
+            <Briefcase className="h-8 w-8" aria-hidden="true" />
+            <p className="mt-4 font-display text-xl font-bold">Internships</p>
+            <ul className="mt-3 space-y-1.5 text-sm font-medium">
+              {interns.map((name) => (
+                <li key={name}>{name}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

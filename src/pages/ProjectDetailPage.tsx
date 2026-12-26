@@ -7,7 +7,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
-  CheckCircle2,
   Expand,
   Github,
   Info,
@@ -26,6 +25,13 @@ import { StatusBadge } from '../components/StatusBadge';
 import { Lightbox } from '../components/Lightbox';
 import { ProjectCard } from '../components/ProjectCard';
 import { NotFoundPage } from './NotFoundPage';
+
+const highlightTones = [
+  'bg-accent-violet text-white',
+  'bg-accent-coral text-obsidian-950',
+  'bg-accent-cyan text-obsidian-950',
+  'bg-[#F6F2EA] text-obsidian-950',
+];
 
 export function ProjectDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -83,9 +89,10 @@ export function ProjectDetailPage() {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -12 }}
       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-      className="pb-24 pt-28 sm:pt-36"
+      className="relative pb-24 pt-28 sm:pt-36"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="aurora !h-[640px]" aria-hidden="true"><i /><i /><i /></div>
+      <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         {/* Back Breadcrumb */}
         <Link
           to="/"
@@ -113,7 +120,7 @@ export function ProjectDetailPage() {
             )}
           </div>
 
-          <h1 className="mt-5 font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-6xl">
+          <h1 className="mt-5 font-display text-5xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl">
             {project.title}
           </h1>
 
@@ -167,13 +174,13 @@ export function ProjectDetailPage() {
         <button
           type="button"
           onClick={() => setLightboxIndex(0)}
-          className="group relative mt-12 block w-full overflow-hidden rounded-2xl border border-white/10 bg-obsidian-900 text-left shadow-2xl"
+          className="group relative mt-12 block w-full overflow-hidden rounded-3xl bg-gradient-to-br from-accent-violet via-accent-pink to-accent-coral p-2 text-left shadow-2xl sm:p-4"
           aria-label={`Inspect ${project.title} screenshot in fullscreen lightbox`}
         >
           <img
             src={resolveAssetUrl(project.thumbnail)}
             alt={project.imageAlt}
-            className="aspect-[16/10] w-full object-cover object-top transition duration-700 group-hover:scale-[1.02]"
+            className="shot-pan aspect-[16/10] w-full rounded-2xl object-cover"
           />
           <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-obsidian-950/80 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-md transition group-hover:bg-accent-cyan group-hover:text-obsidian-950">
             <Expand className="h-3.5 w-3.5" />
@@ -186,7 +193,7 @@ export function ProjectDetailPage() {
           {/* Left Narrative Column */}
           <div className="space-y-10 lg:col-span-8">
             <section>
-              <h2 className="font-display text-2xl font-semibold text-white">Overview</h2>
+              <h2 className="font-display text-3xl font-bold text-white">What it is</h2>
               <p className="mt-4 text-base leading-relaxed text-slate-300">{project.description}</p>
             </section>
 
@@ -204,18 +211,24 @@ export function ProjectDetailPage() {
             </section>
 
             <section>
-              <h2 className="font-display text-2xl font-semibold text-white">Key Highlights</h2>
-              <ul className="mt-5 space-y-3">
-                {project.highlights.map((highlight) => (
-                  <li
+              <h2 className="font-display text-3xl font-bold text-white">What was built</h2>
+              <ol className="mt-5 grid gap-4 sm:grid-cols-2">
+                {project.highlights.map((highlight, index) => (
+                  <motion.li
                     key={highlight}
-                    className="flex items-start gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] p-4 text-sm leading-relaxed text-slate-200"
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5, delay: (index % 2) * 0.1 }}
+                    className={`rounded-3xl p-6 text-sm font-medium leading-relaxed ${highlightTones[index % highlightTones.length]}`}
                   >
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent-emerald" />
-                    <span>{highlight}</span>
-                  </li>
+                    <span className="mb-4 block font-display text-3xl font-extrabold">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    {highlight}
+                  </motion.li>
                 ))}
-              </ul>
+              </ol>
             </section>
           </div>
 

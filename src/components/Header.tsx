@@ -5,6 +5,7 @@ import { ArrowUpRight, Menu, Search, X } from 'lucide-react';
 
 const navLinks = [
   { label: 'Projects', hash: 'projects' },
+  { label: 'About', hash: 'about' },
   { label: 'Capabilities', hash: 'capabilities' },
   { label: 'Contact', hash: 'contact' },
 ];
