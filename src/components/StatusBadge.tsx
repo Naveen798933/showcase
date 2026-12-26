@@ -1,3 +1,5 @@
+import { isLiveStatus } from '../data/projectStatus';
+
 interface StatusBadgeProps {
   status: string;
   size?: 'sm' | 'md';
@@ -12,18 +14,14 @@ interface StatusStyle {
 }
 
 function getStatusStyle(status: string): StatusStyle {
-  const normalized = status.toLowerCase();
+  const normalized = status.trim().toLowerCase();
 
-  if (
-    normalized.includes('live platform') ||
-    normalized.includes('live website') ||
-    normalized.includes('live dashboard')
-  ) {
+  if (isLiveStatus(status)) {
     return {
       dot: 'bg-emerald-400',
-      bg: 'bg-emerald-500/15',
-      text: 'text-emerald-200',
-      border: 'border-emerald-400/35',
+      bg: 'bg-emerald-950',
+      text: 'text-emerald-100',
+      border: 'border-emerald-400/70',
       pulse: true,
     };
   }
@@ -31,27 +29,27 @@ function getStatusStyle(status: string): StatusStyle {
   if (normalized.includes('demo')) {
     return {
       dot: 'bg-amber-400',
-      bg: 'bg-amber-500/15',
-      text: 'text-amber-200',
-      border: 'border-amber-400/35',
+      bg: 'bg-amber-950',
+      text: 'text-amber-100',
+      border: 'border-amber-400/70',
     };
   }
 
   if (normalized.includes('prototype')) {
     return {
       dot: 'bg-indigo-400',
-      bg: 'bg-indigo-500/15',
-      text: 'text-indigo-200',
-      border: 'border-indigo-400/35',
+      bg: 'bg-indigo-950',
+      text: 'text-indigo-100',
+      border: 'border-indigo-400/70',
     };
   }
 
   // Frontend preview / Local editor preview / other previews
   return {
     dot: 'bg-sky-400',
-    bg: 'bg-sky-500/15',
-    text: 'text-sky-200',
-    border: 'border-sky-400/35',
+    bg: 'bg-sky-950',
+    text: 'text-sky-100',
+    border: 'border-sky-400/70',
   };
 }
 
@@ -61,7 +59,7 @@ export function StatusBadge({ status, size = 'sm' }: StatusBadgeProps) {
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border font-medium tracking-wide backdrop-blur-md ${cfg.bg} ${cfg.text} ${cfg.border} ${sizeClass}`}
+      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border font-semibold tracking-wide shadow-sm ${cfg.bg} ${cfg.text} ${cfg.border} ${sizeClass}`}
     >
       <span className="relative flex h-1.5 w-1.5 shrink-0">
         {cfg.pulse && (

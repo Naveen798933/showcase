@@ -6,6 +6,7 @@ import {
   getAllTechnologies,
   projects,
 } from '../data/projects';
+import { compareLiveFirst } from '../data/projectStatus';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { Hero } from '../components/Hero';
 import { TechMarquee } from '../components/TechMarquee';
@@ -19,7 +20,7 @@ export function HomePage() {
   useDocumentTitle({
     title: 'Kota Naveen — Selected Engineering Projects',
     description:
-      'Explore 7 featured engineering projects and 5 additional projects across Full Stack, AI/FinTech, Enterprise Software, Systems Engineering, and Interactive UI.',
+      'Explore live engineering projects, demos, and prototypes across Full Stack, AI/FinTech, Enterprise Software, Systems Engineering, and Interactive UI.',
   });
 
   const [searchQuery, setSearchQuery] = useState('');
@@ -27,7 +28,7 @@ export function HomePage() {
   const [selectedStatus, setSelectedStatus] = useState<string>('All');
   const [selectedTech, setSelectedTech] = useState<string>('All');
   const [featuredOnly, setFeaturedOnly] = useState(false);
-  const [sortBy, setSortBy] = useState<SortOption>('featured');
+  const [sortBy, setSortBy] = useState<SortOption>('live');
   const [viewMode, setViewMode] = useState<ProjectViewMode>('grid');
 
   const categories = useMemo(() => getAllCategories(), []);
@@ -73,8 +74,8 @@ export function HomePage() {
       if (sortBy === 'title') {
         return a.title.localeCompare(b.title);
       }
-      // Curated order from projects.json (featured 1–7, additional 8–12)
-      return a.order - b.order;
+      // Keep confirmed live deployments first; retain curated order within each group.
+      return compareLiveFirst(a, b);
     });
   }, [searchQuery, selectedCategory, selectedStatus, selectedTech, featuredOnly, sortBy]);
 
@@ -84,7 +85,7 @@ export function HomePage() {
     setSelectedStatus('All');
     setSelectedTech('All');
     setFeaturedOnly(false);
-    setSortBy('featured');
+    setSortBy('live');
   };
 
   const handleSelectTech = (tech: string) => {
@@ -154,7 +155,7 @@ export function HomePage() {
 
           <ProjectGrid
             projects={filteredProjects}
-            isFiltered={hasActiveFilters || sortBy !== 'featured'}
+            isFiltered={hasActiveFilters || sortBy !== 'live'}
             viewMode={viewMode}
             onSelectTech={handleSelectTech}
             onReset={handleReset}

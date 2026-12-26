@@ -87,7 +87,7 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(function Pr
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian-950/75 via-obsidian-950/10 to-transparent" />
 
         {/* Top badges */}
-        <div className="absolute left-3 right-3 top-3 flex flex-wrap items-center justify-between gap-2">
+        <div className="absolute left-3 right-3 top-3 z-10 flex flex-wrap items-center justify-between gap-2">
           <StatusBadge status={project.status} />
           {project.featured && (
             <span className="inline-flex items-center gap-1 rounded-full border border-accent-cyan/35 bg-obsidian-950/80 px-2.5 py-0.5 text-[11px] font-medium text-accent-cyan backdrop-blur-md">

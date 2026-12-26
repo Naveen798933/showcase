@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { LayoutGrid, List, RotateCcw, Search, SlidersHorizontal, Star, X } from 'lucide-react';
 import type { ProjectViewMode } from './ProjectCard';
 
-export type SortOption = 'featured' | 'order' | 'title';
+export type SortOption = 'live' | 'title';
 
 interface ProjectFiltersProps {
   searchQuery: string;
@@ -149,7 +149,7 @@ export function ProjectFilters({
             aria-label="Sort projects"
             className="rounded-xl border border-white/10 bg-obsidian-950/70 px-3 py-2 text-xs font-medium text-slate-200 transition hover:border-white/20 focus:border-accent-cyan/60 focus:outline-none"
           >
-            <option value="featured">Sort: Curated Order</option>
+            <option value="live">Sort: Live First</option>
             <option value="title">Sort: A – Z</option>
           </select>
 
