@@ -2,8 +2,8 @@
   "owner": "Kota Naveen",
   "portfolioTitle": "Selected Engineering Projects",
   "version": 1,
-  "projectCount": 12,
-  "featuredCount": 7,
+  "projectCount": 16,
+  "featuredCount": 9,
   "dataMode": "static",
   "projects": [
     {
@@ -382,6 +382,135 @@
       "order": 12,
       "image": "assets/projects/sky-high-academy.jpg",
       "imageAlt": "Actual screenshot of the Sky-High Academy public homepage",
+      "viewButtonLabel": "View Project",
+      "sourceButtonLabel": "GitHub"
+    },
+    {
+      "id": "pipeline-os",
+      "title": "PipelineOS",
+      "subtitle": "Enterprise CRM & sales pipeline workspace",
+      "category": "Full Stack / Enterprise Software",
+      "featured": true,
+      "status": "Read-only demo",
+      "description": "A full-stack customer relationship management project with sales pipeline management, leads, task coordination and reporting. The public demo exposes sample deal stages and search without requiring an account.",
+      "technologies": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Mongoose",
+        "Tailwind CSS"
+      ],
+      "highlights": [
+        "Read-only sales pipeline with search and stage filters",
+        "Lead, deal, task and reporting architecture",
+        "Role-based access, JWT refresh rotation and modular API design"
+      ],
+      "liveUrl": "https://pipeline-os-project-nu.vercel.app/demo",
+      "repoUrl": "https://github.com/Naveen798933/PipelineOS_project",
+      "scopeNote": "Public read-only demo verified. Deals and monetary amounts are illustrative; authenticated CRM and live database workflows were not independently tested.",
+      "screenshotUrl": "https://pipeline-os-project-nu.vercel.app/demo",
+      "order": 13,
+      "image": "assets/projects/pipeline-os.jpg",
+      "imageAlt": "Actual screenshot of the PipelineOS public website or demo",
+      "viewButtonLabel": "View Project",
+      "sourceButtonLabel": "GitHub"
+    },
+    {
+      "id": "sreesha-elegance",
+      "title": "Sreesha Elegance",
+      "subtitle": "Premium fashion e-commerce storefront",
+      "category": "Full Stack / E-Commerce",
+      "featured": true,
+      "status": "Live storefront",
+      "description": "A fashion e-commerce project combining a responsive editorial storefront, product discovery, product details, wishlist and shopping-bag interfaces with a full-stack commerce architecture.",
+      "technologies": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Supabase",
+        "Framer Motion",
+        "Razorpay"
+      ],
+      "highlights": [
+        "Responsive catalog, product details and search",
+        "Wishlist, shopping bag and checkout interfaces",
+        "Reusable accessible UI components and motion design"
+      ],
+      "liveUrl": "https://sereesha-fashions.vercel.app/",
+      "repoUrl": "https://github.com/Naveen798933/Sereesha-Fashions",
+      "scopeNote": "Public storefront and source verified. No purchase, payment, order fulfilment or authenticated admin workflow was tested; marketing claims are not independently verified.",
+      "screenshotUrl": "https://sereesha-fashions.vercel.app/",
+      "order": 14,
+      "image": "assets/projects/sreesha-elegance.jpg",
+      "imageAlt": "Actual screenshot of the Sreesha Elegance public mobile storefront",
+      "viewButtonLabel": "View Project",
+      "sourceButtonLabel": "GitHub"
+    },
+    {
+      "id": "back-bench-developer",
+      "title": "Back-Bench Developer Portfolio",
+      "subtitle": "Interactive WebGL portfolio & browser-based assistant",
+      "category": "Frontend / Interactive UI",
+      "featured": false,
+      "status": "Live website",
+      "description": "An experimental developer portfolio using an interactive particle field, scroll-driven motion, a command palette, terminal and browser-based assistant interfaces. It also includes two standalone client-site previews.",
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Three.js",
+        "GSAP",
+        "Python",
+        "Web Speech API",
+        "Service Workers"
+      ],
+      "highlights": [
+        "Three.js particle field and GSAP scroll animations",
+        "Voice assistant and Python-trained TF-IDF chatbot architecture",
+        "Command palette, interactive terminal and PWA assets"
+      ],
+      "liveUrl": "https://back-bench-developer.vercel.app/",
+      "repoUrl": "https://github.com/Naveen798933/Back-Bench-developer",
+      "scopeNote": "Homepage and two embedded client project pages verified on Vercel. Voice, offline and chatbot workflows were not exhaustively tested; some existing concept demo links are placeholders.",
+      "screenshotUrl": "https://back-bench-developer.vercel.app/",
+      "order": 15,
+      "image": "assets/projects/back-bench-developer.jpg",
+      "imageAlt": "Actual screenshot of the Back-Bench Developer Portfolio public website or demo",
+      "viewButtonLabel": "View Project",
+      "sourceButtonLabel": "GitHub"
+    },
+    {
+      "id": "url-shortener",
+      "title": "URL Shortener",
+      "subtitle": "Link aliasing & click analytics service",
+      "category": "Full Stack / Developer Tools",
+      "featured": false,
+      "status": "Browser-only demo",
+      "description": "A URL-shortening service project with a Node/Express API, MongoDB persistence design, custom aliases, click analytics and rate limiting. The public preview allows local aliases without a backend.",
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Node.js",
+        "Express",
+        "MongoDB"
+      ],
+      "highlights": [
+        "Custom alias creation and local click-count preview",
+        "Short-link API and database model",
+        "Rate limiting and deployment configuration"
+      ],
+      "liveUrl": "https://naveen798933.github.io/url-shortner/",
+      "repoUrl": "https://github.com/Naveen798933/url-shortner",
+      "scopeNote": "Browser-only preview verified. Aliases and click counts are local to the open page; persistent public short URLs require the server-backed Express/MongoDB service.",
+      "screenshotUrl": "https://naveen798933.github.io/url-shortner/",
+      "order": 16,
+      "image": "assets/projects/url-shortener.jpg",
+      "imageAlt": "Actual screenshot of the URL Shortener public website or demo",
       "viewButtonLabel": "View Project",
       "sourceButtonLabel": "GitHub"
     }
