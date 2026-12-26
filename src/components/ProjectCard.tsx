@@ -84,7 +84,7 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(function Pr
           alt={project.imageAlt}
           loading={index < 3 ? 'eager' : 'lazy'}
           decoding="async"
-          className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+          className="shot-pan h-full w-full object-cover"
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian-950/75 via-obsidian-950/10 to-transparent" />
 

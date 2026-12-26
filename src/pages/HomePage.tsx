@@ -10,6 +10,7 @@ import {
 import { compareLiveFirst } from '../data/projectStatus';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { Hero } from '../components/Hero';
+import { SpotlightRail } from '../components/SpotlightRail';
 import { TechMarquee } from '../components/TechMarquee';
 import { ProjectFilters, type SortOption } from '../components/ProjectFilters';
 import { ProjectGrid } from '../components/ProjectGrid';
@@ -108,6 +109,8 @@ export function HomePage() {
       <div className="overflow-hidden py-6">
         <TechMarquee onSelectTech={(tech) => setSelectedTech(tech)} />
       </div>
+
+      <SpotlightRail />
 
       {/* Main Showcase Section */}
       <section id="projects" className="relative py-16 sm:py-24">

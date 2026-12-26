@@ -5,6 +5,7 @@ import { ArrowDownRight, ArrowUpRight, Sparkles, Star } from 'lucide-react';
 import { getShowcaseStats, projects, resolveAssetUrl } from '../data/projects';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { HeroScene } from './HeroScene';
+import { CountUp } from './CountUp';
 import { StatusBadge } from './StatusBadge';
 
 export function Hero() {
@@ -124,7 +125,7 @@ export function Hero() {
             >
               <div>
                 <p className="font-display text-2xl font-semibold text-white sm:text-3xl">
-                  {stats.totalProjects}
+                  <CountUp value={stats.totalProjects} />
                 </p>
                 <p className="mt-1 text-[11px] uppercase tracking-wider text-slate-400">
                   Selected Projects
@@ -132,7 +133,7 @@ export function Hero() {
               </div>
               <div>
                 <p className="font-display text-2xl font-semibold text-accent-cyan sm:text-3xl">
-                  {stats.featuredCount}
+                  <CountUp value={stats.featuredCount} />
                 </p>
                 <p className="mt-1 text-[11px] uppercase tracking-wider text-slate-400">
                   Featured Builds
@@ -140,7 +141,7 @@ export function Hero() {
               </div>
               <div>
                 <p className="font-display text-2xl font-semibold text-white sm:text-3xl">
-                  {stats.techCount}
+                  <CountUp value={stats.techCount} />
                 </p>
                 <p className="mt-1 text-[11px] uppercase tracking-wider text-slate-400">
                   Technologies
