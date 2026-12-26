@@ -20,26 +20,26 @@ export function ContactSection() {
   return (
     <section id="contact" className="relative border-t border-white/[0.06] py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="glass-card relative overflow-hidden rounded-3xl p-8 sm:p-14">
+        <div data-panel className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-accent-violet via-[#9a3ddc] to-[#d8467a] p-8 sm:p-14">
           {/* Subtle ambient glow */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent-cyan/15 blur-3xl"
+            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent-cyan/30 blur-3xl"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-accent-indigo/15 blur-3xl"
+            className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-accent-coral/40 blur-3xl"
           />
 
           <div className="relative z-10 flex flex-col justify-between gap-10 lg:flex-row lg:items-center">
             <div className="max-w-2xl">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent-cyan">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-white">
                 Let&apos;s Connect
               </p>
               <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white sm:text-5xl">
                 Hiring for your next high-impact product?
               </h2>
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-300">
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-white">
                 I&apos;m actively interested in Senior Frontend, Creative Engineering, and
                 Full-Stack roles where product polish and engineering rigor matter.
               </p>
@@ -49,7 +49,7 @@ export function ContactSection() {
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-obsidian-950 transition hover:bg-slate-200"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-accent-cyan px-6 py-3.5 text-sm font-semibold text-obsidian-950 transition hover:brightness-110"
               >
                 {copied ? (
                   <>

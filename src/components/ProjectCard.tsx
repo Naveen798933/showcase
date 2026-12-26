@@ -37,8 +37,9 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(function Pr
     <motion.article
       ref={ref}
       layout
-      initial={{ opacity: 0, y: 18 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 48 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-40px' }}
       exit={{ opacity: 0, scale: 0.96 }}
       transition={{
         duration: 0.36,
@@ -190,7 +191,7 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(function Pr
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-obsidian-950 transition hover:bg-slate-200"
+              className="inline-flex items-center gap-1.5 rounded-full bg-accent-cyan px-4 py-1.5 text-xs font-semibold text-obsidian-950 transition hover:brightness-110"
             >
               {project.viewButtonLabel || 'View Project'}
               <ArrowUpRight className="h-3.5 w-3.5" />

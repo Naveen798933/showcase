@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { Fragment, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ArrowDownRight, ArrowUpRight, Sparkles, Star } from 'lucide-react';
@@ -17,6 +17,13 @@ export function Hero() {
     if (prefersReducedMotion || !heroRef.current) return;
 
     const ctx = gsap.context(() => {
+      gsap.from('[data-word]', {
+        yPercent: 110,
+        duration: 0.9,
+        stagger: 0.07,
+        ease: 'power4.out',
+        clearProps: 'transform',
+      });
       gsap.from('[data-hero-stagger]', {
         y: 26,
         opacity: 0,
@@ -44,6 +51,7 @@ export function Hero() {
       <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_80%)]" />
 
       {/* Interactive Three.js WebGL background */}
+      <div className="aurora" aria-hidden="true"><i /><i /><i /></div>
       <HeroScene />
 
       {/* Bottom fade into marquee */}
@@ -54,7 +62,7 @@ export function Hero() {
           {/* Left Copy Column */}
           <div className="lg:col-span-7">
             <div data-hero-stagger className="mb-6 inline-flex">
-              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/[0.08] px-3.5 py-1.5 text-xs font-medium text-emerald-300 shadow-[0_0_24px_-6px_rgba(52,211,153,0.4)]">
+              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/[0.08] px-3.5 py-1.5 text-xs font-medium text-emerald-300 shadow-[0_0_24px_-6px_rgba(202,255,71,0.35)]">
                 <span className="relative flex h-2 w-2">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
@@ -64,11 +72,17 @@ export function Hero() {
             </div>
 
             <h1
-              data-hero-stagger
               className="font-display text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-6xl xl:text-[4.2rem]"
             >
-              Kota Naveen — building{' '}
-              <span className="text-gradient-accent">full-stack, AI &amp; interactive</span> systems.
+              {'Kota Naveen — building full-stack, AI & interactive systems.'.split(' ').map((word, i) => (
+                <Fragment key={i}>
+                  <span className="word">
+                    <span data-word className={i >= 4 && i <= 7 ? 'text-gradient-accent' : undefined}>
+                      {word}
+                    </span>
+                  </span>{' '}
+                </Fragment>
+              ))}
             </h1>
 
             <p
@@ -85,7 +99,7 @@ export function Hero() {
               <button
                 type="button"
                 onClick={scrollToProjects}
-                className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-obsidian-950 shadow-[0_12px_32px_-12px_rgba(255,255,255,0.4)] transition hover:bg-slate-200"
+                className="group inline-flex items-center gap-2 rounded-full bg-accent-cyan px-6 py-3 text-sm font-semibold text-obsidian-950 shadow-[0_12px_32px_-12px_rgba(255,255,255,0.4)] transition hover:brightness-110"
               >
                 Explore Projects
                 <ArrowDownRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
@@ -138,9 +152,10 @@ export function Hero() {
           {/* Right Featured Spotlight Card */}
           {spotlightProject && (
             <div data-hero-stagger className="lg:col-span-5">
+              <div className="float-slow">
               <Link
                 to={`/projects/${spotlightProject.id}`}
-                className="glass-card glass-card-hover group relative block overflow-hidden rounded-3xl p-3"
+                className="glass-card tilt-3d group relative block overflow-hidden rounded-3xl p-3"
                 aria-label={`Open featured case study: ${spotlightProject.title}`}
               >
                 {/* Specular ambient glow */}
@@ -197,6 +212,7 @@ export function Hero() {
                   </div>
                 </div>
               </Link>
+              </div>
             </div>
           )}
         </div>

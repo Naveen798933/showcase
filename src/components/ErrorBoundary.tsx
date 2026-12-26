@@ -34,7 +34,7 @@ export class ErrorBoundary extends Component<Props, State> {
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-obsidian-950 transition hover:bg-slate-200"
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent-cyan px-5 py-2.5 text-sm font-semibold text-obsidian-950 transition hover:brightness-110"
             >
               <RotateCcw className="h-4 w-4" />
               Reload Showcase

@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
+import { useShowcaseMotion } from '../hooks/useShowcaseMotion';
 import { motion } from 'framer-motion';
 import {
   getAllCategories,
@@ -17,6 +18,9 @@ import { AboutSection } from '../components/AboutSection';
 import { ContactSection } from '../components/ContactSection';
 
 export function HomePage() {
+  const pageRef = useRef<HTMLDivElement>(null);
+  useShowcaseMotion(pageRef);
+
   useDocumentTitle({
     title: 'Kota Naveen — Selected Engineering Projects',
     description:
@@ -94,23 +98,26 @@ export function HomePage() {
 
   return (
     <motion.div
+      ref={pageRef}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.3 }}
     >
       <Hero />
-      <TechMarquee onSelectTech={(tech) => setSelectedTech(tech)} />
+      <div className="overflow-hidden py-6">
+        <TechMarquee onSelectTech={(tech) => setSelectedTech(tech)} />
+      </div>
 
       {/* Main Showcase Section */}
       <section id="projects" className="relative py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div data-reveal className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent-cyan">
                 Single Source of Truth · projects.json
               </p>
-              <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+              <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-white sm:text-5xl">
                 Selected Engineering Projects
               </h2>
             </div>

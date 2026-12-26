@@ -47,6 +47,13 @@ export function Footer() {
           </div>
         </div>
 
+        <p
+          aria-hidden="true"
+          className="mt-10 select-none text-center font-display text-[13vw] font-extrabold leading-none text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.18)]"
+        >
+          NAVEEN
+        </p>
+
         <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/[0.06] pt-6 text-xs text-slate-500 sm:flex-row sm:items-center">
           <p>
             &copy; {year} {projectManifest.owner} &middot; {stats.totalProjects} selected projects (

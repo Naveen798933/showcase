@@ -23,7 +23,7 @@ export function NotFoundPage({
         <p className="mt-3 text-sm leading-relaxed text-slate-400">{message}</p>
         <Link
           to="/"
-          className="mt-7 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-obsidian-950 transition hover:bg-slate-200"
+          className="mt-7 inline-flex items-center gap-2 rounded-full bg-accent-cyan px-6 py-3 text-sm font-semibold text-obsidian-950 transition hover:brightness-110"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Showcase

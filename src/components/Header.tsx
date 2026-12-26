@@ -97,7 +97,7 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
           scrolled
-            ? 'border-b border-white/[0.08] bg-obsidian-950/82 py-3 backdrop-blur-xl'
+            ? 'border-b border-white/[0.08] bg-obsidian-950/90 py-3 backdrop-blur-xl'
             : 'border-b border-transparent bg-transparent py-5'
         }`}
       >
@@ -176,7 +176,7 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
               href="https://github.com/Naveen798933"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-obsidian-950 transition hover:bg-slate-200 md:inline-flex"
+              className="hidden items-center gap-1.5 rounded-full bg-accent-cyan px-4 py-1.5 text-xs font-semibold text-obsidian-950 transition hover:brightness-110 md:inline-flex"
             >
               GitHub
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -231,7 +231,7 @@ export function Header({ onOpenCommandPalette }: HeaderProps) {
                 href="https://github.com/Naveen798933"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-full bg-white px-5 py-3 text-sm font-semibold text-obsidian-950"
+                className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-full bg-accent-cyan px-5 py-3 text-sm font-semibold text-obsidian-950"
               >
                 GitHub Profile
                 <ArrowUpRight className="h-4 w-4" />

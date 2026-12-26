@@ -38,7 +38,7 @@ export function HeroScene() {
     // Subtle geometric wireframe torus knot
     const knotGeometry = new THREE.TorusKnotGeometry(2.15, 0.52, isMobile ? 72 : 120, 16);
     const knotMaterial = new THREE.MeshBasicMaterial({
-      color: 0x38bdf8,
+      color: 0xcaff47,
       wireframe: true,
       transparent: true,
       opacity: 0.085,
@@ -50,7 +50,7 @@ export function HeroScene() {
     // Secondary accent ring
     const ringGeometry = new THREE.RingGeometry(3.4, 3.43, 96);
     const ringMaterial = new THREE.MeshBasicMaterial({
-      color: 0x818cf8,
+      color: 0x8b6cff,
       side: THREE.DoubleSide,
       transparent: true,
       opacity: 0.14,
@@ -66,8 +66,8 @@ export function HeroScene() {
     const positions = new Float32Array(particleCount * 3);
     const colors = new Float32Array(particleCount * 3);
 
-    const colorCyan = new THREE.Color('#38BDF8');
-    const colorIndigo = new THREE.Color('#818CF8');
+    const colorCyan = new THREE.Color('#CAFF47');
+    const colorIndigo = new THREE.Color('#FF62B8');
     const colorSlate = new THREE.Color('#94A3B8');
 
     for (let i = 0; i < particleCount; i++) {
