@@ -231,11 +231,11 @@
     {
       "id": "skilltrix",
       "title": "SkillTrix",
-      "subtitle": "Education platform prototype",
+      "subtitle": "Full-stack education & learning platform",
       "category": "Full Stack / EdTech",
       "featured": false,
-      "status": "Frontend preview",
-      "description": "An EdTech platform prototype presenting course discovery, learner dashboards, quiz workflows, certificate verification and progress tracking.",
+      "status": "Live platform",
+      "description": "A full-stack EdTech platform for course discovery, learner dashboards, quiz workflows, certificate verification and progress tracking.",
       "technologies": [
         "HTML",
         "CSS",
@@ -250,10 +250,10 @@
         "Quiz and certification workflows",
         "Backend architecture for authentication and live features"
       ],
-      "liveUrl": "https://skilltrix.vercel.app/",
+      "liveUrl": "https://skilltrix-platform.onrender.com/",
       "repoUrl": "https://github.com/Naveen798933/skilltrix",
-      "screenshotUrl": "https://skilltrix.vercel.app/",
-      "scopeNote": "Public frontend is deployed. The live backend, payments and account-dependent workflows are not verified.",
+      "screenshotUrl": "https://skilltrix-platform.onrender.com/",
+      "scopeNote": "Completed and deployed on Render, as confirmed by the project owner.",
       "order": 8,
       "image": "assets/projects/skilltrix.jpg",
       "imageAlt": "Actual screenshot of the SkillTrix public website or demo",
