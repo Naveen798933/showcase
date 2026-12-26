@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { RotateCcw, Search, SlidersHorizontal, Star, X } from 'lucide-react';
+import { LayoutGrid, List, RotateCcw, Search, SlidersHorizontal, Star, X } from 'lucide-react';
 import type { ProjectCategory, ProjectStatus } from '../data/projects';
+import type { ProjectViewMode } from './ProjectCard';
 
 export type SortOption = 'featured' | 'newest' | 'title';
 
@@ -21,6 +22,8 @@ interface ProjectFiltersProps {
   onFeaturedToggle: () => void;
   sortBy: SortOption;
   onSortChange: (sort: SortOption) => void;
+  viewMode: ProjectViewMode;
+  onViewModeChange: (mode: ProjectViewMode) => void;
   resultCount: number;
   totalCount: number;
   hasActiveFilters: boolean;
@@ -43,6 +46,8 @@ export function ProjectFilters({
   onFeaturedToggle,
   sortBy,
   onSortChange,
+  viewMode,
+  onViewModeChange,
   resultCount,
   totalCount,
   hasActiveFilters,
@@ -203,6 +208,41 @@ export function ProjectFilters({
             Showing <strong className="font-semibold text-white">{resultCount}</strong> of{' '}
             {totalCount}
           </span>
+
+          {/* Grid / List view toggle */}
+          <div
+            role="group"
+            aria-label="Toggle layout view"
+            className="inline-flex items-center rounded-lg border border-white/10 bg-obsidian-950/70 p-0.5"
+          >
+            <button
+              type="button"
+              onClick={() => onViewModeChange('grid')}
+              aria-pressed={viewMode === 'grid'}
+              aria-label="Grid view"
+              className={`rounded-md p-1.5 transition ${
+                viewMode === 'grid'
+                  ? 'bg-white text-obsidian-950'
+                  : 'text-slate-400 hover:text-white'
+              }`}
+            >
+              <LayoutGrid className="h-3.5 w-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => onViewModeChange('list')}
+              aria-pressed={viewMode === 'list'}
+              aria-label="List view"
+              className={`rounded-md p-1.5 transition ${
+                viewMode === 'list'
+                  ? 'bg-white text-obsidian-950'
+                  : 'text-slate-400 hover:text-white'
+              }`}
+            >
+              <List className="h-3.5 w-3.5" />
+            </button>
+          </div>
+
           {hasActiveFilters && (
             <button
               type="button"

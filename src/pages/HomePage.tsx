@@ -10,8 +10,10 @@ import {
 } from '../data/projects';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { Hero } from '../components/Hero';
+import { TechMarquee } from '../components/TechMarquee';
 import { ProjectFilters, type SortOption } from '../components/ProjectFilters';
 import { ProjectGrid } from '../components/ProjectGrid';
+import type { ProjectViewMode } from '../components/ProjectCard';
 import { AboutSection } from '../components/AboutSection';
 import { ContactSection } from '../components/ContactSection';
 
@@ -28,6 +30,7 @@ export function HomePage() {
   const [selectedTech, setSelectedTech] = useState<string | 'All'>('All');
   const [featuredOnly, setFeaturedOnly] = useState(false);
   const [sortBy, setSortBy] = useState<SortOption>('featured');
+  const [viewMode, setViewMode] = useState<ProjectViewMode>('grid');
 
   const categories = useMemo(() => getAllCategories(), []);
   const statuses = useMemo(() => getAllStatuses(), []);
@@ -88,6 +91,10 @@ export function HomePage() {
     setSortBy('featured');
   };
 
+  const handleSelectTech = (tech: string) => {
+    setSelectedTech((prev) => (prev === tech ? 'All' : tech));
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -96,6 +103,7 @@ export function HomePage() {
       transition={{ duration: 0.3 }}
     >
       <Hero />
+      <TechMarquee onSelectTech={(tech) => setSelectedTech(tech)} />
 
       {/* Main Showcase Section */}
       <section id="projects" className="relative py-16 sm:py-24">
@@ -135,6 +143,8 @@ export function HomePage() {
               onFeaturedToggle={() => setFeaturedOnly((prev) => !prev)}
               sortBy={sortBy}
               onSortChange={setSortBy}
+              viewMode={viewMode}
+              onViewModeChange={setViewMode}
               resultCount={filteredProjects.length}
               totalCount={projects.length}
               hasActiveFilters={hasActiveFilters}
@@ -145,6 +155,8 @@ export function HomePage() {
           <ProjectGrid
             projects={filteredProjects}
             isFiltered={hasActiveFilters || sortBy !== 'featured'}
+            viewMode={viewMode}
+            onSelectTech={handleSelectTech}
             onReset={handleReset}
           />
         </div>

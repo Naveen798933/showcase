@@ -59,9 +59,22 @@
   }
 
   .glass-card {
-    background: linear-gradient(180deg, rgba(16, 19, 28, 0.85) 0%, rgba(11, 13, 19, 0.92) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    box-shadow: 0 20px 40px -24px rgba(0, 0, 0, 0.8);
+    background: linear-gradient(180deg, rgba(16, 19, 28, 0.86) 0%, rgba(10, 12, 18, 0.94) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.04) inset,
+      0 20px 44px -24px rgba(0, 0, 0, 0.85);
+  }
+
+  .glass-card-hover {
+    transition: border-color 280ms ease, box-shadow 280ms ease, transform 280ms ease;
+  }
+
+  .glass-card-hover:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.08) inset,
+      0 28px 60px -28px rgba(56, 189, 248, 0.16);
   }
 
   .bg-grid-pattern {
@@ -86,10 +99,32 @@
   }
 }
 
+/* Infinite horizontal technology marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee-scroll 38s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
 /* Reduced motion safety */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .marquee-track {
+    animation: none;
   }
 
   *,

@@ -5,11 +5,13 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
+  Check,
   CheckCircle2,
   Cpu,
   Expand,
   Github,
   Layers,
+  Share2,
   Star,
 } from 'lucide-react';
 import {
@@ -28,6 +30,17 @@ export function ProjectDetailPage() {
   const { id } = useParams<{ id: string }>();
   const project = id ? getProjectById(id) : undefined;
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [copiedLink, setCopiedLink] = useState(false);
+
+  const handleShare = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 2000);
+    } catch {
+      // Clipboard unavailable
+    }
+  };
 
   useEffect(() => {
     setLightboxIndex(null);
@@ -122,6 +135,23 @@ export function ProjectDetailPage() {
               View Source Code
               <ArrowUpRight className="h-4 w-4 opacity-70" />
             </a>
+            <button
+              type="button"
+              onClick={handleShare}
+              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.02] px-4 py-3 text-sm font-medium text-slate-300 transition hover:border-white/25 hover:text-white"
+            >
+              {copiedLink ? (
+                <>
+                  <Check className="h-4 w-4 text-emerald-400" />
+                  Link Copied
+                </>
+              ) : (
+                <>
+                  <Share2 className="h-4 w-4" />
+                  Share
+                </>
+              )}
+            </button>
           </div>
         </header>
 
@@ -225,47 +255,70 @@ export function ProjectDetailPage() {
             )}
           </div>
 
-          {/* Right Sidebar Metadata */}
-          <aside className="space-y-6 lg:col-span-4">
-            <div className="glass-card rounded-2xl p-6">
-              <div className="flex items-center gap-2 text-sm font-semibold text-white">
-                <Layers className="h-4 w-4 text-accent-cyan" />
-                Technology Stack
+          {/* Right Sticky Sidebar Metadata */}
+          <aside className="lg:col-span-4">
+            <div className="space-y-6 lg:sticky lg:top-28">
+              <div className="glass-card rounded-2xl p-6">
+                <div className="flex items-center gap-2 text-sm font-semibold text-white">
+                  <Layers className="h-4 w-4 text-accent-cyan" />
+                  Technology Stack
+                </div>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {project.techStack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-xs text-slate-200"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
               </div>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {project.techStack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-xs text-slate-200"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
 
-            <div className="glass-card rounded-2xl p-6">
-              <h3 className="text-sm font-semibold text-white">Project Snapshot</h3>
-              <dl className="mt-4 space-y-3 text-sm">
-                <div className="flex justify-between gap-4 border-b border-white/[0.06] pb-3">
-                  <dt className="text-slate-400">Status</dt>
-                  <dd className="font-medium text-white">{project.status}</dd>
-                </div>
-                <div className="flex justify-between gap-4 border-b border-white/[0.06] pb-3">
-                  <dt className="text-slate-400">Category</dt>
-                  <dd className="text-right font-medium text-white">{project.category}</dd>
-                </div>
-                {project.role && (
+              <div className="glass-card rounded-2xl p-6">
+                <h3 className="text-sm font-semibold text-white">Project Snapshot</h3>
+                <dl className="mt-4 space-y-3 text-sm">
                   <div className="flex justify-between gap-4 border-b border-white/[0.06] pb-3">
-                    <dt className="text-slate-400">Role</dt>
-                    <dd className="text-right font-medium text-white">{project.role}</dd>
+                    <dt className="text-slate-400">Status</dt>
+                    <dd className="font-medium text-white">{project.status}</dd>
                   </div>
-                )}
-                <div className="flex justify-between gap-4">
-                  <dt className="text-slate-400">Year</dt>
-                  <dd className="font-mono font-medium text-white">{project.year}</dd>
+                  <div className="flex justify-between gap-4 border-b border-white/[0.06] pb-3">
+                    <dt className="text-slate-400">Category</dt>
+                    <dd className="text-right font-medium text-white">{project.category}</dd>
+                  </div>
+                  {project.role && (
+                    <div className="flex justify-between gap-4 border-b border-white/[0.06] pb-3">
+                      <dt className="text-slate-400">Role</dt>
+                      <dd className="text-right font-medium text-white">{project.role}</dd>
+                    </div>
+                  )}
+                  <div className="flex justify-between gap-4">
+                    <dt className="text-slate-400">Year</dt>
+                    <dd className="font-mono font-medium text-white">{project.year}</dd>
+                  </div>
+                </dl>
+
+                <div className="mt-6 flex flex-col gap-2.5 border-t border-white/[0.06] pt-5">
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-white px-4 py-2.5 text-xs font-semibold text-obsidian-950 transition hover:bg-slate-200"
+                  >
+                    Open Live Demo
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2.5 text-xs font-medium text-white transition hover:border-white/30 hover:bg-white/[0.08]"
+                  >
+                    <Github className="h-3.5 w-3.5" />
+                    Source Code
+                  </a>
                 </div>
-              </dl>
+              </div>
             </div>
           </aside>
         </div>

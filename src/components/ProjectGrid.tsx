@@ -1,15 +1,23 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { FolderSearch, RotateCcw } from 'lucide-react';
 import type { Project } from '../data/projects';
-import { ProjectCard } from './ProjectCard';
+import { ProjectCard, type ProjectViewMode } from './ProjectCard';
 
 interface ProjectGridProps {
   projects: Project[];
   isFiltered: boolean;
+  viewMode: ProjectViewMode;
+  onSelectTech: (tech: string) => void;
   onReset: () => void;
 }
 
-export function ProjectGrid({ projects, isFiltered, onReset }: ProjectGridProps) {
+export function ProjectGrid({
+  projects,
+  isFiltered,
+  viewMode,
+  onSelectTech,
+  onReset,
+}: ProjectGridProps) {
   if (projects.length === 0) {
     return (
       <motion.div
@@ -38,14 +46,25 @@ export function ProjectGrid({ projects, isFiltered, onReset }: ProjectGridProps)
   }
 
   return (
-    <motion.div layout className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+    <motion.div
+      layout
+      className={
+        viewMode === 'list'
+          ? 'grid grid-cols-1 gap-4'
+          : 'grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3'
+      }
+    >
       <AnimatePresence mode="popLayout">
         {projects.map((project, index) => (
           <ProjectCard
             key={project.id}
             project={project}
             index={index}
-            featuredLayout={!isFiltered && index === 0 && project.featured && projects.length > 2}
+            viewMode={viewMode}
+            onSelectTech={onSelectTech}
+            featuredLayout={
+              viewMode === 'grid' && !isFiltered && index === 0 && project.featured && projects.length > 2
+            }
           />
         ))}
       </AnimatePresence>

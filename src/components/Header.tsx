@@ -1,19 +1,31 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import { ArrowUpRight, Menu, Search, X } from 'lucide-react';
 
 const navLinks = [
-  { label: 'Projects', href: '/#projects' },
-  { label: 'Capabilities', href: '/#capabilities' },
-  { label: 'Contact', href: '/#contact' },
+  { label: 'Projects', hash: 'projects' },
+  { label: 'Capabilities', hash: 'capabilities' },
+  { label: 'Contact', hash: 'contact' },
 ];
 
-export function Header() {
+interface HeaderProps {
+  onOpenCommandPalette: () => void;
+}
+
+export function Header({ onOpenCommandPalette }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>('projects');
   const location = useLocation();
   const navigate = useNavigate();
+
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 260,
+    damping: 32,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -35,34 +47,42 @@ export function Header() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [mobileMenuOpen]);
 
+  // Track active section on the home page for crisp nav indicator
+  useEffect(() => {
+    if (location.pathname !== '/') {
+      setActiveSection('');
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        }
+      },
+      { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
+    );
+
+    const targets = navLinks
+      .map((l) => document.getElementById(l.hash))
+      .filter((el): el is HTMLElement => el !== null);
+    targets.forEach((el) => observer.observe(el));
+
+    return () => observer.disconnect();
+  }, [location.pathname]);
+
   const handleAnchorClick = (hash: string) => {
     setMobileMenuOpen(false);
     if (location.pathname !== '/') {
       navigate('/');
       setTimeout(() => {
-        const el = document.getElementById(hash);
-        el?.scrollIntoView({ behavior: 'smooth' });
-      }, 120);
+        document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth' });
+      }, 160);
       return;
     }
-    const el = document.getElementById(hash);
-    el?.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  const handleSearchJump = () => {
-    setMobileMenuOpen(false);
-    if (location.pathname !== '/') {
-      navigate('/');
-      setTimeout(() => {
-        const input = document.getElementById('project-search-input');
-        input?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        setTimeout(() => input?.focus(), 350);
-      }, 120);
-      return;
-    }
-    const input = document.getElementById('project-search-input');
-    input?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    setTimeout(() => input?.focus(), 350);
+    document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
@@ -77,10 +97,17 @@ export function Header() {
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
           scrolled
-            ? 'border-b border-white/[0.07] bg-obsidian-950/80 py-3 backdrop-blur-xl'
+            ? 'border-b border-white/[0.08] bg-obsidian-950/82 py-3 backdrop-blur-xl'
             : 'border-b border-transparent bg-transparent py-5'
         }`}
       >
+        {/* Reading / Scroll Progress Hairline */}
+        <motion.div
+          style={{ scaleX }}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left bg-gradient-to-r from-accent-cyan via-accent-indigo to-emerald-400"
+        />
+
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8">
           {/* Brand */}
           <Link
@@ -109,17 +136,29 @@ export function Header() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
+          <nav
+            aria-label="Primary navigation"
+            className="hidden items-center gap-1 rounded-full border border-white/[0.07] bg-white/[0.02] p-1 backdrop-blur-md md:flex"
+          >
             {navLinks.map((item) => {
-              const hash = item.href.replace('/#', '');
+              const isActive = location.pathname === '/' && activeSection === item.hash;
               return (
                 <button
                   key={item.label}
                   type="button"
-                  onClick={() => handleAnchorClick(hash)}
-                  className="rounded-full px-4 py-1.5 text-sm text-slate-300 transition hover:bg-white/[0.06] hover:text-white"
+                  onClick={() => handleAnchorClick(item.hash)}
+                  className={`relative rounded-full px-4 py-1.5 text-xs font-medium transition ${
+                    isActive ? 'text-white' : 'text-slate-400 hover:text-white'
+                  }`}
                 >
-                  {item.label}
+                  {isActive && (
+                    <motion.span
+                      layoutId="headerActiveNav"
+                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      className="absolute inset-0 rounded-full bg-white/[0.1]"
+                    />
+                  )}
+                  <span className="relative z-10">{item.label}</span>
                 </button>
               );
             })}
@@ -129,19 +168,19 @@ export function Header() {
           <div className="flex items-center gap-2.5">
             <button
               type="button"
-              onClick={handleSearchJump}
-              className="hidden items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-xs text-slate-400 transition hover:border-white/20 hover:bg-white/[0.06] hover:text-white sm:inline-flex"
-              aria-label="Jump to project search"
+              onClick={onOpenCommandPalette}
+              className="hidden items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-xs text-slate-300 transition hover:border-accent-cyan/40 hover:bg-white/[0.07] hover:text-white sm:inline-flex"
+              aria-label="Open command palette"
             >
-              <Search className="h-3.5 w-3.5" />
-              <span>Search</span>
-              <kbd className="rounded border border-white/10 bg-white/[0.04] px-1.5 py-0.5 font-mono text-[10px] text-slate-400">
-                /
+              <Search className="h-3.5 w-3.5 text-accent-cyan" />
+              <span>Quick jump</span>
+              <kbd className="rounded border border-white/10 bg-white/[0.05] px-1.5 py-0.5 font-mono text-[10px] text-slate-400">
+                ⌘K
               </kbd>
             </button>
 
             <a
-              href="https://github.com/example"
+              href="https://github.com/Naveen798933/showcase"
               target="_blank"
               rel="noopener noreferrer"
               className="hidden items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-obsidian-950 transition hover:bg-slate-200 md:inline-flex"
@@ -174,34 +213,34 @@ export function Header() {
             className="fixed inset-x-0 top-[64px] z-40 border-b border-white/10 bg-obsidian-950/95 px-6 py-6 backdrop-blur-2xl md:hidden"
           >
             <nav aria-label="Mobile navigation" className="flex flex-col gap-2">
-              {navLinks.map((item) => {
-                const hash = item.href.replace('/#', '');
-                return (
-                  <button
-                    key={item.label}
-                    type="button"
-                    onClick={() => handleAnchorClick(hash)}
-                    className="rounded-xl px-4 py-3 text-left text-base font-medium text-slate-200 transition hover:bg-white/[0.06] hover:text-white"
-                  >
-                    {item.label}
-                  </button>
-                );
-              })}
+              {navLinks.map((item) => (
+                <button
+                  key={item.label}
+                  type="button"
+                  onClick={() => handleAnchorClick(item.hash)}
+                  className="rounded-xl px-4 py-3 text-left text-base font-medium text-slate-200 transition hover:bg-white/[0.06] hover:text-white"
+                >
+                  {item.label}
+                </button>
+              ))}
               <button
                 type="button"
-                onClick={handleSearchJump}
-                className="flex items-center gap-2 rounded-xl px-4 py-3 text-left text-base font-medium text-slate-300 transition hover:bg-white/[0.06] hover:text-white"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenCommandPalette();
+                }}
+                className="flex items-center gap-2 rounded-xl px-4 py-3 text-left text-base font-medium text-accent-cyan transition hover:bg-white/[0.06]"
               >
                 <Search className="h-4 w-4" />
-                Search projects
+                Quick jump (⌘K)
               </button>
               <a
-                href="https://github.com/example"
+                href="https://github.com/Naveen798933/showcase"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-full bg-white px-5 py-3 text-sm font-semibold text-obsidian-950"
               >
-                GitHub Profile
+                GitHub Repository
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             </nav>
