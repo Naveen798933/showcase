@@ -7,7 +7,7 @@ interface SEOOptions {
 
 const DEFAULT_TITLE = 'Kota Naveen — Selected Engineering Projects';
 const DEFAULT_DESC =
-  "Kota Naveen's recruiter-focused engineering portfolio showcasing 10 selected full-stack, AI, systems engineering, and interactive frontend projects with live links, source code, and honest scope notes.";
+  "Kota Naveen's recruiter-focused engineering portfolio showcasing 12 selected full-stack, AI, systems engineering, and interactive frontend projects with live links, source code, and honest scope notes.";
 
 export function useDocumentTitle({ title, description }: SEOOptions) {
   useEffect(() => {

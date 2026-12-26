@@ -2,7 +2,7 @@
   "owner": "Kota Naveen",
   "portfolioTitle": "Selected Engineering Projects",
   "version": 1,
-  "projectCount": 10,
+  "projectCount": 12,
   "featuredCount": 7,
   "dataMode": "static",
   "projects": [
@@ -322,6 +322,66 @@
       "order": 10,
       "image": "assets/projects/logicveda.jpg",
       "imageAlt": "Actual screenshot of the LogicVeda public website or demo",
+      "viewButtonLabel": "View Project",
+      "sourceButtonLabel": "GitHub"
+    },
+    {
+      "id": "seelam-group",
+      "title": "Seelam Group",
+      "subtitle": "Structural Design & Approvals",
+      "category": "Client & Business Websites",
+      "featured": false,
+      "status": "Live website",
+      "description": "A business website for a structural engineering and construction services firm, presenting services, approval workflows, project portfolios and project inquiries.",
+      "technologies": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Netlify"
+      ],
+      "highlights": [
+        "Construction and engineering services showcase",
+        "Five-step approval process and project portfolio",
+        "Interactive project estimate interface",
+        "Project inquiry and contact interfaces"
+      ],
+      "liveUrl": "https://legendary-meerkat-b3082a.netlify.app/",
+      "repoUrl": "https://github.com/Naveen798933/full-seelam-group-site",
+      "screenshotUrl": "https://legendary-meerkat-b3082a.netlify.app/",
+      "scopeNote": "The public homepage and relevant source repository were verified. The exact Netlify deployment commit and inquiry submission have not been independently tested; client marketing claims are not independently verified.",
+      "order": 11,
+      "image": "assets/projects/seelam-group.jpg",
+      "imageAlt": "Actual screenshot of the Seelam Group public homepage",
+      "viewButtonLabel": "View Project",
+      "sourceButtonLabel": "GitHub"
+    },
+    {
+      "id": "sky-high-academy",
+      "title": "Sky-High Academy",
+      "subtitle": "Educational Coaching Website",
+      "category": "Client & Business Websites",
+      "featured": false,
+      "status": "Live website",
+      "description": "An educational coaching website showcasing entrance-exam courses, learning facilities, faculty and student success stories, with admissions inquiry and demo-booking interfaces.",
+      "technologies": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Netlify"
+      ],
+      "highlights": [
+        "EAPCET, JEE, NEET and IPE course showcase",
+        "Faculty and learning facilities sections",
+        "Student gallery and rankers presentation",
+        "Admissions inquiry and demo booking interfaces"
+      ],
+      "liveUrl": "https://storied-dragon-2acd33.netlify.app/",
+      "repoUrl": "https://github.com/Naveen798933/Back-Bench-developer/tree/main/projects/sky%20high",
+      "screenshotUrl": "https://storied-dragon-2acd33.netlify.app/",
+      "scopeNote": "The public homepage and source folder were verified. Admissions forms, demo booking and any advertised student dashboard functionality have not been independently tested.",
+      "order": 12,
+      "image": "assets/projects/sky-high-academy.jpg",
+      "imageAlt": "Actual screenshot of the Sky-High Academy public homepage",
       "viewButtonLabel": "View Project",
       "sourceButtonLabel": "GitHub"
     }

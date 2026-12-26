@@ -19,7 +19,7 @@ export function HomePage() {
   useDocumentTitle({
     title: 'Kota Naveen — Selected Engineering Projects',
     description:
-      'Explore 7 featured engineering projects and 3 additional previews across Full Stack, AI/FinTech, Enterprise Software, Systems Engineering, and Interactive UI.',
+      'Explore 7 featured engineering projects and 5 additional projects across Full Stack, AI/FinTech, Enterprise Software, Systems Engineering, and Interactive UI.',
   });
 
   const [searchQuery, setSearchQuery] = useState('');
@@ -73,7 +73,7 @@ export function HomePage() {
       if (sortBy === 'title') {
         return a.title.localeCompare(b.title);
       }
-      // Curated order from projects.json (featured 1–7, additional 8–10)
+      // Curated order from projects.json (featured 1–7, additional 8–12)
       return a.order - b.order;
     });
   }, [searchQuery, selectedCategory, selectedStatus, selectedTech, featuredOnly, sortBy]);
