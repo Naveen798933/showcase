@@ -50,6 +50,16 @@ export function AboutMe() {
             <GraduationCap className="h-8 w-8" aria-hidden="true" />
             <p className="mt-4 font-display text-xl font-bold">B.Tech CSE, 2023–2027</p>
             <p className="mt-2 text-sm">MVR College of Engineering and Technology, Paritala</p>
+            <ul className="mt-4 space-y-3 border-t border-obsidian-950/20 pt-4 text-sm">
+              <li>
+                <strong className="block">Intermediate (MPC) · 62.8%</strong>
+                AP Board of Intermediate Education, 2023
+              </li>
+              <li>
+                <strong className="block">SSC (10th) · 85.7%</strong>
+                Sri Prathibha High School, Prasadampadu, 2021
+              </li>
+            </ul>
             <p className="mt-4 flex items-center gap-1.5 text-sm font-semibold">
               <MapPin className="h-4 w-4" aria-hidden="true" /> Vijayawada, Andhra Pradesh
             </p>
