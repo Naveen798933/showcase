@@ -17,6 +17,7 @@ import { ProjectGrid } from '../components/ProjectGrid';
 import type { ProjectViewMode } from '../components/ProjectCard';
 import { AboutMe } from '../components/AboutMe';
 import { AboutSection } from '../components/AboutSection';
+import { Credentials } from '../components/Credentials';
 import { ContactSection } from '../components/ContactSection';
 
 export function HomePage() {
@@ -175,6 +176,7 @@ export function HomePage() {
       </section>
 
       <AboutMe />
+      <Credentials />
       <AboutSection />
       <ContactSection />
     </motion.div>
