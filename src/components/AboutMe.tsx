@@ -53,7 +53,7 @@ export function AboutMe() {
             <ul className="mt-4 space-y-3 border-t border-obsidian-950/20 pt-4 text-sm">
               <li>
                 <strong className="block">Intermediate (MPC) · 62.8%</strong>
-                AP Board of Intermediate Education, 2023
+                Sri Srinivasa Gravity Junior College, 2023
               </li>
               <li>
                 <strong className="block">SSC (10th) · 85.7%</strong>
