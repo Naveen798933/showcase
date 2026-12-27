@@ -5,17 +5,15 @@ import { CountUp } from './CountUp';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
 const internships = [
+  { org: 'Codec Technologies', role: 'Full Stack Developer Intern', when: 'Jun 23 – Jul 23, 2026' },
   { org: 'Slash Mark IT Solutions', role: 'Full Stack Web Development Intern', when: 'Apr 15 – Jun 07, 2026' },
   { org: 'Intern Infobyte', role: 'Full-Stack Web Developer Intern', when: 'Apr 10 – May 25, 2026' },
   { org: 'Querylyn Technologies', role: 'Full Stack Web Development · React.js, Firebase', when: '6 weeks · 2026' },
+  { org: 'Sysslan IT Solutions', role: 'Web Development Intern', when: 'Mar 27 – Apr 27, 2026' },
+  { org: 'Cognifyz Technologies', role: 'Web Development Intern', when: 'Sep – Oct 2025' },
   { org: 'BIST Technologies · APSCHE', role: 'Web Development Intern', when: '120 hours · 2025' },
+  { org: 'APP Infotech', role: 'Artificial Intelligence Intern', when: 'Sep – Oct 2024' },
 ];
-const moreInternships = [
-  'Sysslan IT Solutions — Web Development (Mar–Apr 2026)',
-  'Cognifyz Technologies — Web Development (Sep–Oct 2025)',
-  'APP Infotech — Artificial Intelligence (Sep–Oct 2024)',
-];
-
 const certificates = [
   { title: 'Front-end Web Development', by: 'Reliance Foundation · Skill India', note: '240 hours', tone: 'bg-accent-cyan text-obsidian-950' },
   { title: 'Make Agentic AI Work for You', by: 'IBM SkillsBuild', note: 'Jun 2026', url: 'https://www.credly.com/go/WXwLxw9I', tone: 'bg-accent-violet text-white' },
@@ -113,7 +111,7 @@ export function Credentials() {
         </h2>
 
         <dl className="mt-8 flex gap-8">
-          {[[internships.length + moreInternships.length, 'internships'], [certificates.length + moreCertificates.length, 'certificates']].map(([n, label]) => (
+          {[[internships.length, 'internships'], [certificates.length + moreCertificates.length, 'certificates']].map(([n, label]) => (
             <div key={label} className="flex flex-col-reverse">
               <dt className="text-sm text-slate-400">{label}</dt>
               <dd className="font-display text-5xl font-bold text-accent-cyan sm:text-6xl"><CountUp value={n as number} /></dd>
@@ -137,7 +135,7 @@ export function Credentials() {
                 className="rounded-3xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur sm:p-7"
               >
                 <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-accent-cyan">
-                  <Briefcase className="h-4 w-4" aria-hidden="true" /> 0{i + 1} · {job.when}
+                  <Briefcase className="h-4 w-4" aria-hidden="true" /> {String(i + 1).padStart(2, '0')} · {job.when}
                 </p>
                 <h3 className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">{job.org}</h3>
                 <p className="mt-1 text-sm text-slate-300">{job.role}</p>
@@ -177,7 +175,7 @@ export function Credentials() {
               exit={{ height: 0, opacity: 0 }}
               className="mt-4 grid gap-x-8 overflow-hidden sm:grid-cols-2"
             >
-              {[...moreInternships.map((t) => `Internship: ${t}`), ...moreCertificates].map((t, i) => (
+              {moreCertificates.map((t, i) => (
                 <motion.li
                   key={t}
                   initial={still ? false : { opacity: 0, x: -30 }}

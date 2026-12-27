@@ -8,7 +8,7 @@ const skills = [
   ['AI & Cloud', 'LLM APIs · Multi-agent orchestration · Docker · Vercel · Render'],
 ];
 
-const interns = ['Slash Mark IT Solutions', 'Infobyte', 'Querylyn Technologies', 'Cognifyz Technologies', 'BIST Technologies'];
+const interns = ['Codec Technologies', 'Slash Mark IT Solutions', 'Intern Infobyte', 'Querylyn Technologies', 'Sysslan IT Solutions', 'Cognifyz Technologies', 'BIST Technologies', 'APP Infotech'];
 
 const box = 'rounded-3xl p-6 sm:p-8 transition-transform duration-300 hover:-translate-y-1';
 
