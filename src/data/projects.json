@@ -390,32 +390,36 @@
     {
       "id": "synapse-virtual-company",
       "title": "Synapse — Virtual Company",
-      "subtitle": "Multi-agent AI software engineering workspace",
+      "subtitle": "AI multi-agent software engineering and delivery workspace",
       "category": "AI / Agentic Systems",
       "featured": true,
-      "status": "Live prototype",
-      "description": "A virtual software organization prototype that represents product ideas, AI-agent squads, engineering tasks and coordinated development workflows in a unified workspace.",
+      "status": "Live beta",
+      "description": "A deployed multi-agent software engineering workspace that coordinates product planning, development, independent quality checks, code repair and approval-gated release preparation. The department workflow is being rolled out in a limited live beta.",
       "technologies": [
         "Node.js",
         "JavaScript",
         "SQLite",
         "PostgreSQL",
         "Redis",
-        "BullMQ"
+        "BullMQ",
+        "OpenRouter",
+        "Vercel Sandbox",
+        "Render"
       ],
       "highlights": [
-        "AI employee and task-board visualization",
-        "Multi-agent coordination architecture",
-        "Product idea and software delivery workflow"
+        "CEO-led task planning with separate development and quality departments",
+        "Agent-to-agent handoffs and live workflow telemetry",
+        "Independent QA, bounded automatic repair and verified ZIP release packaging",
+        "Free-provider quota controls, tenant isolation and human deployment approval"
       ],
       "liveUrl": "https://virtual-company-backend.onrender.com/",
       "repoUrl": "https://github.com/Naveen798933/Virtual-Company",
       "screenshotUrl": "https://virtual-company-backend.onrender.com/",
-      "scopeNote": "Public prototype UI is accessible; autonomous production deployment and external model providers have not been independently validated.",
+      "scopeNote": "The Render-hosted workspace is live. Authenticated project creation, task persistence and safe failure handling were verified; the new department pipeline passed local tests with scripted AI transport. Full live AI code generation and generated-app browser, database and deployment checks remain pending because the free model returned an incomplete response. Department rollout is limited to a test project.",
       "order": 13,
       "image": "assets/projects/synapse-virtual-company.jpg",
       "imageAlt": "Actual screenshot of the Synapse — Virtual Company public website or demo",
-      "viewButtonLabel": "View Project",
+      "viewButtonLabel": "Open Live Beta",
       "sourceButtonLabel": "GitHub"
     },
     {

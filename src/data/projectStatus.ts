@@ -6,6 +6,7 @@ const liveStatuses = new Set([
   'live dashboard',
   'live storefront',
   'live service',
+  'live beta',
 ]);
 
 export function isLiveStatus(status: string): boolean {
