@@ -18,7 +18,7 @@ export function Footer() {
           <ul className="mt-6 grid gap-5 text-sm leading-relaxed sm:grid-cols-3">
             <li>
               <strong className="block font-display text-lg">I ship</strong>
-              {stats.totalProjects} projects here, each with a live link you can open today.
+              {stats.totalProjects} projects here, with deployment links where available and clearly labelled local prototypes.
             </li>
             <li>
               <strong className="block font-display text-lg">I work end to end</strong>

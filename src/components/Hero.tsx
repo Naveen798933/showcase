@@ -91,8 +91,7 @@ export function Hero() {
               className="mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg"
             >
               {stats.totalProjects} selected engineering projects spanning EdTech, AI/FinTech,
-              Enterprise Software, Agentic Systems, and Systems Engineering — with actual website
-              screenshots, live links, GitHub source, and honest scope notes.
+              Enterprise Software, Agentic Systems, and Systems Engineering — with real screenshots and links where available, plus honest scope notes.
             </p>
 
             {/* CTAs */}
