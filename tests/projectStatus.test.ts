@@ -43,7 +43,7 @@ test('local prototype has no fabricated links or screenshots; new captures are r
   assert.equal(isLiveStatus(job.status), false);
   assert.equal(manifest.projectCount, manifest.projects.length);
   assert.equal(manifest.featuredCount, manifest.projects.filter(p => p.featured).length);
-  for (const id of ['python-mama', 'synapse-virtual-company']) {
+  for (const id of ['python-mama', 'synapse-virtual-company', 'skilltrix']) {
     const project = manifest.projects.find(p => p.id === id);
     assert.ok(project.gallery.length > 1);
     assert.equal(project.image, project.gallery[0].src);
