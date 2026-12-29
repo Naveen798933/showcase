@@ -79,13 +79,13 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(function Pr
         }`}
         aria-label={`Open case study for ${project.title}`}
       >
-        <img
+        {project.thumbnail ? <img
           src={resolveAssetUrl(project.thumbnail)}
           alt={project.imageAlt}
           loading={index < 3 ? 'eager' : 'lazy'}
           decoding="async"
-          className="shot-pan h-full w-full object-cover"
-        />
+          className="shot-pan h-full w-full object-contain"
+        /> : <div className="flex h-full min-h-32 items-center justify-center p-4 text-center text-sm text-slate-300">Local prototype · Preview pending</div>}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian-950/75 via-obsidian-950/10 to-transparent" />
 
         {/* Top badges */}
@@ -187,7 +187,7 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(function Pr
         {/* Footer actions — View Project + GitHub opening in new tabs */}
         <div className="mt-5 flex flex-wrap items-center justify-between gap-2.5 border-t border-white/[0.07] pt-4">
           <div className="flex flex-wrap items-center gap-2">
-            <a
+            {project.liveUrl && (<a
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -195,8 +195,8 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(function Pr
             >
               {project.viewButtonLabel || 'View Project'}
               <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
-            <a
+            </a>)}
+            {project.repoUrl && (<a
               href={project.repoUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -204,7 +204,7 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(function Pr
             >
               <Github className="h-3.5 w-3.5" />
               {project.sourceButtonLabel || 'GitHub'}
-            </a>
+            </a>)}
           </div>
 
           <Link

@@ -2,8 +2,8 @@
   "owner": "Kota Naveen",
   "portfolioTitle": "Selected Engineering Projects",
   "version": 1,
-  "projectCount": 17,
-  "featuredCount": 9,
+  "projectCount": 18,
+  "featuredCount": 11,
   "dataMode": "static",
   "projects": [
     {
@@ -25,19 +25,277 @@
         "Three.js"
       ],
       "highlights": [
-        "Day-wise learning content and coding practice",
-        "Quiz, XP, streak and certification workflows",
-        "Admin content publishing and career listings"
+        "20 published Python lessons with notes, programs and interview Q&A as of 29 Dec 2026",
+        "Daily MCQs, coding challenges, XP, streaks and progress tracking",
+        "Isolated code grading and admin content publishing",
+        "Career listings and certification workflows"
       ],
       "liveUrl": "https://python-mama.vercel.app/",
       "repoUrl": "https://github.com/Naveen798933/Bio_Link",
       "screenshotUrl": "https://python-mama.vercel.app/",
-      "scopeNote": "Public learning site is accessible. Authenticated, grading and administrative flows are not exhaustively verified in this capture.",
+      "scopeNote": "Public curriculum, Day 20 lesson, PDF and quiz were verified on 29 Dec 2026. Full authenticated grading and administrative flows were not exhaustively verified.",
       "order": 1,
-      "image": "assets/projects/python-mama.jpg",
-      "imageAlt": "Actual screenshot of the Python Mama public website or demo",
+      "image": "assets/projects/python-mama-curriculum.jpg",
+      "imageAlt": "Python Mama curriculum with published lessons",
       "viewButtonLabel": "View Project",
-      "sourceButtonLabel": "GitHub"
+      "sourceButtonLabel": "GitHub",
+      "architecture": [
+        {
+          "label": "Student app",
+          "detail": "React + Vite lessons, practice and progress"
+        },
+        {
+          "label": "API",
+          "detail": "Node.js / Express content and quiz services"
+        },
+        {
+          "label": "Data and grading",
+          "detail": "Supabase PostgreSQL and isolated Vercel Sandbox grading"
+        },
+        {
+          "label": "Admin",
+          "detail": "Content and career publishing workflows"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "assets/projects/python-mama-curriculum.jpg",
+          "alt": "Python Mama curriculum with published lessons",
+          "caption": "Public curriculum · Captured 29 Dec 2026"
+        },
+        {
+          "src": "assets/projects/python-mama-lesson.jpg",
+          "alt": "Day 20 If Else lesson with study resources",
+          "caption": "Day 20 lesson resources · Captured 29 Dec 2026"
+        },
+        {
+          "src": "assets/projects/python-mama-quiz.jpg",
+          "alt": "Python Mama Day 20 quiz screen",
+          "caption": "Daily quiz interface · Captured 29 Dec 2026"
+        }
+      ]
+    },
+    {
+      "id": "synapse-virtual-company",
+      "title": "Synapse — Virtual Company",
+      "subtitle": "AI multi-agent software engineering and delivery workspace",
+      "category": "AI / Agentic Systems",
+      "featured": true,
+      "status": "Live beta",
+      "description": "A deployed multi-agent software engineering workspace that coordinates product planning, development, independent quality checks, code repair and approval-gated release preparation. The department workflow is being rolled out in a limited live beta.",
+      "technologies": [
+        "Node.js",
+        "JavaScript",
+        "SQLite",
+        "PostgreSQL",
+        "Redis",
+        "BullMQ",
+        "OpenRouter",
+        "Vercel Sandbox",
+        "Render"
+      ],
+      "highlights": [
+        "CEO-led task planning with separate development and quality departments",
+        "Agent-to-agent handoffs and live workflow telemetry",
+        "Independent QA, bounded automatic repair and verified ZIP release packaging",
+        "Free-provider quota controls, tenant isolation and human deployment approval"
+      ],
+      "liveUrl": "https://virtual-company-backend.onrender.com/",
+      "repoUrl": "https://github.com/Naveen798933/Virtual-Company",
+      "screenshotUrl": "https://virtual-company-backend.onrender.com/",
+      "scopeNote": "Live virtual office and agent roster verified on 29 Dec 2026. Project creation, persistence and safe failure handling were previously verified; department pipeline passed local scripted-transport tests. Full live AI code generation and generated-app browser, database and deployment checks remain pending. Department rollout is limited to a test project.",
+      "order": 2,
+      "image": "assets/projects/synapse-office.jpg",
+      "imageAlt": "Synapse virtual office interface",
+      "viewButtonLabel": "Open Live Beta",
+      "sourceButtonLabel": "GitHub",
+      "architecture": [
+        {
+          "label": "Request and planning",
+          "detail": "Orchestrator turns requests into department work"
+        },
+        {
+          "label": "Development squad",
+          "detail": "Agent task execution and bounded repair"
+        },
+        {
+          "label": "Quality squad",
+          "detail": "Independent verification and GitHub runner integration"
+        },
+        {
+          "label": "Release",
+          "detail": "Approval-gated packaging and deployment preparation"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "assets/projects/synapse-office.jpg",
+          "alt": "Synapse virtual office interface",
+          "caption": "Virtual office workspace · Captured 29 Dec 2026"
+        },
+        {
+          "src": "assets/projects/synapse-agents.jpg",
+          "alt": "Synapse department and agent roster",
+          "caption": "Team and agent roster · Captured 29 Dec 2026"
+        }
+      ]
+    },
+    {
+      "id": "pipeline-os",
+      "title": "PipelineOS",
+      "subtitle": "Enterprise CRM & sales pipeline workspace",
+      "category": "Full Stack / Enterprise Software",
+      "featured": true,
+      "status": "Live platform",
+      "description": "A full-stack CRM with leads, customers, sales pipeline, tasks, meetings, analytics and CSV reporting. Visitors can sign in to the original client workspace using public demo credentials and explore sample records. A separate private administration console manages workspace invitations and roles; actual workspace registration requires administrator approval.",
+      "technologies": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Mongoose",
+        "Tailwind CSS"
+      ],
+      "highlights": [
+        "Lead, customer, sales pipeline, task and meeting management",
+        "Role-based invitation access and rotating JWT sessions",
+        "MongoDB-backed analytics, notifications and CSV reporting",
+        "Separate administrator console for team invitations, role management and connection monitoring"
+      ],
+      "liveUrl": "https://pipeline-os-project-nu.vercel.app/login",
+      "repoUrl": "https://github.com/Naveen798933/PipelineOS_project",
+      "scopeNote": "Previously verified client CRM and private admin console; public demo credentials are intended for isolated sample records. Current authenticated flows were not re-tested on 29 Dec 2026.",
+      "screenshotUrl": "https://pipeline-os-project-nu.vercel.app/login",
+      "order": 3,
+      "image": "assets/projects/pipeline-os.jpg",
+      "imageAlt": "Actual screenshot of the PipelineOS public website or demo",
+      "viewButtonLabel": "Open Client Panel",
+      "sourceButtonLabel": "GitHub",
+      "demoAccess": {
+        "email": "demo@pipelineos.example",
+        "password": "PipelineDemo!2026"
+      },
+      "architecture": [
+        {
+          "label": "Client workspace",
+          "detail": "React and TypeScript CRM interface"
+        },
+        {
+          "label": "Service API",
+          "detail": "Express controllers and business logic"
+        },
+        {
+          "label": "Persistence",
+          "detail": "MongoDB / Mongoose records"
+        },
+        {
+          "label": "Reports and roles",
+          "detail": "Analytics, CSV and administrator workflows"
+        }
+      ]
+    },
+    {
+      "id": "jobpilot-ai",
+      "title": "JobPilot AI",
+      "subtitle": "AI-assisted job discovery and application workflow prototype",
+      "category": "AI / Agentic Systems",
+      "featured": true,
+      "status": "Local prototype",
+      "description": "A locally developed full-stack job search assistant with job discovery, eligibility screening, resume parsing, application queues and browser automation. Human verification remains required at CAPTCHA gates.",
+      "technologies": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Node.js",
+        "Express",
+        "Supabase / PostgreSQL",
+        "Playwright"
+      ],
+      "highlights": [
+        "Job and eligibility screening workflow",
+        "Resume parsing and application queue",
+        "Authenticated backend and private resume storage",
+        "Mock portal browser automation with CAPTCHA handoff"
+      ],
+      "liveUrl": "",
+      "repoUrl": "",
+      "screenshotUrl": "",
+      "scopeNote": "Local prototype: mock portal end-to-end CAPTCHA handoff and backend health were previously verified. Public deployment, public repository and real job portal integrations are not verified. No public screenshot is available.",
+      "image": "",
+      "imageAlt": "",
+      "viewButtonLabel": "",
+      "sourceButtonLabel": "",
+      "architecture": [
+        {
+          "label": "React workspace",
+          "detail": "Job discovery and application queue"
+        },
+        {
+          "label": "Express API",
+          "detail": "Authenticated orchestration and resume parsing"
+        },
+        {
+          "label": "Supabase",
+          "detail": "PostgreSQL and private storage"
+        },
+        {
+          "label": "Playwright",
+          "detail": "Mock portal workflow and human CAPTCHA handoff"
+        }
+      ],
+      "order": 4
+    },
+    {
+      "id": "skilltrix",
+      "title": "SkillTrix",
+      "subtitle": "Full-stack education & learning platform",
+      "category": "Full Stack / EdTech",
+      "featured": true,
+      "status": "Live platform",
+      "description": "A full-stack EdTech platform for course discovery, learner dashboards, quiz workflows, certificate verification and progress tracking.",
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Node.js",
+        "Express",
+        "Firebase",
+        "Socket.io"
+      ],
+      "highlights": [
+        "Course catalog and learner-facing interface",
+        "Quiz and certification workflows",
+        "Backend architecture for authentication and live features"
+      ],
+      "liveUrl": "https://skilltrix-platform.onrender.com/",
+      "repoUrl": "https://github.com/Naveen798933/skilltrix",
+      "screenshotUrl": "https://skilltrix-platform.onrender.com/",
+      "scopeNote": "Owner confirmed completion and Render deployment. The endpoint returned a gateway error or warming screen during the 29 Dec 2026 review; current availability is not confirmed. Screenshot is from an earlier capture.",
+      "order": 5,
+      "image": "assets/projects/skilltrix.jpg",
+      "imageAlt": "Actual screenshot of the SkillTrix public website or demo",
+      "viewButtonLabel": "View Project",
+      "sourceButtonLabel": "GitHub",
+      "architecture": [
+        {
+          "label": "Learner UI",
+          "detail": "Course discovery and dashboard"
+        },
+        {
+          "label": "Express API",
+          "detail": "Application workflows"
+        },
+        {
+          "label": "Firebase",
+          "detail": "Authentication and data services"
+        },
+        {
+          "label": "Live features",
+          "detail": "Socket.io communication"
+        }
+      ]
     },
     {
       "id": "workload-monitoring",
@@ -64,12 +322,30 @@
       "liveUrl": "https://workload-monitoring.onrender.com/",
       "repoUrl": "https://github.com/Naveen798933/workload_monitoring",
       "screenshotUrl": "https://workload-monitoring.onrender.com/",
-      "scopeNote": "Live visualization and health endpoint were reachable; dashboard simulation does not claim production traffic monitoring.",
-      "order": 2,
+      "scopeNote": "Previously captured dashboard; endpoint returned rate limiting during the 29 Dec 2026 review. Simulation models workloads, not verified production traffic.",
+      "order": 6,
       "image": "assets/projects/workload-monitoring.jpg",
       "imageAlt": "Actual screenshot of the Workload Monitoring public website or demo",
       "viewButtonLabel": "View Project",
-      "sourceButtonLabel": "GitHub"
+      "sourceButtonLabel": "GitHub",
+      "architecture": [
+        {
+          "label": "Workload inputs",
+          "detail": "Simulation parameters and jobs"
+        },
+        {
+          "label": "Simulation engine",
+          "detail": "Worker and queue models"
+        },
+        {
+          "label": "Metrics",
+          "detail": "Prometheus-compatible metrics and exports"
+        },
+        {
+          "label": "Visualization",
+          "detail": "Dashboard and Grafana"
+        }
+      ]
     },
     {
       "id": "nbs-tech-solutions",
@@ -96,41 +372,9 @@
       "repoUrl": "https://github.com/Naveen798933/NBS-TECH-SOLUTIONS",
       "screenshotUrl": "https://nbs-drab.vercel.app/",
       "scopeNote": "Team project. Do not represent all team members' work as individual contributions. Contact submission was not tested.",
-      "order": 3,
+      "order": 7,
       "image": "assets/projects/nbs-tech-solutions.jpg",
       "imageAlt": "Actual screenshot of the NBS Tech Solutions public website or demo",
-      "viewButtonLabel": "View Project",
-      "sourceButtonLabel": "GitHub"
-    },
-    {
-      "id": "skilltrix",
-      "title": "SkillTrix",
-      "subtitle": "Full-stack education & learning platform",
-      "category": "Full Stack / EdTech",
-      "featured": false,
-      "status": "Live platform",
-      "description": "A full-stack EdTech platform for course discovery, learner dashboards, quiz workflows, certificate verification and progress tracking.",
-      "technologies": [
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "Node.js",
-        "Express",
-        "Firebase",
-        "Socket.io"
-      ],
-      "highlights": [
-        "Course catalog and learner-facing interface",
-        "Quiz and certification workflows",
-        "Backend architecture for authentication and live features"
-      ],
-      "liveUrl": "https://skilltrix-platform.onrender.com/",
-      "repoUrl": "https://github.com/Naveen798933/skilltrix",
-      "screenshotUrl": "https://skilltrix-platform.onrender.com/",
-      "scopeNote": "Completed and deployed on Render, as confirmed by the project owner.",
-      "order": 4,
-      "image": "assets/projects/skilltrix.jpg",
-      "imageAlt": "Actual screenshot of the SkillTrix public website or demo",
       "viewButtonLabel": "View Project",
       "sourceButtonLabel": "GitHub"
     },
@@ -158,7 +402,7 @@
       "repoUrl": "https://github.com/Naveen798933/full-seelam-group-site",
       "screenshotUrl": "https://legendary-meerkat-b3082a.netlify.app/",
       "scopeNote": "The public homepage and relevant source repository were verified. The exact Netlify deployment commit and inquiry submission have not been independently tested; client marketing claims are not independently verified.",
-      "order": 5,
+      "order": 8,
       "image": "assets/projects/seelam-group.jpg",
       "imageAlt": "Actual screenshot of the Seelam Group public homepage",
       "viewButtonLabel": "View Project",
@@ -188,7 +432,7 @@
       "repoUrl": "https://github.com/Naveen798933/Back-Bench-developer/tree/main/projects/sky%20high",
       "screenshotUrl": "https://storied-dragon-2acd33.netlify.app/",
       "scopeNote": "The public homepage and source folder were verified. Admissions forms, demo booking and any advertised student dashboard functionality have not been independently tested.",
-      "order": 6,
+      "order": 9,
       "image": "assets/projects/sky-high-academy.jpg",
       "imageAlt": "Actual screenshot of the Sky-High Academy public homepage",
       "viewButtonLabel": "View Project",
@@ -220,7 +464,7 @@
       "repoUrl": "https://github.com/Naveen798933/Sereesha-Fashions",
       "scopeNote": "Public storefront and source verified. No purchase, payment, order fulfilment or authenticated admin workflow was tested; marketing claims are not independently verified.",
       "screenshotUrl": "https://sereesha-fashions.vercel.app/",
-      "order": 7,
+      "order": 10,
       "image": "assets/projects/sreesha-elegance.jpg",
       "imageAlt": "Actual screenshot of the Sreesha Elegance public mobile storefront",
       "viewButtonLabel": "View Project",
@@ -253,7 +497,7 @@
       "repoUrl": "https://github.com/Naveen798933/Back-Bench-developer",
       "scopeNote": "Homepage and two embedded client project pages verified on Vercel. Voice, offline and chatbot workflows were not exhaustively tested; some existing concept demo links are placeholders.",
       "screenshotUrl": "https://back-bench-developer.vercel.app/",
-      "order": 8,
+      "order": 11,
       "image": "assets/projects/back-bench-developer.jpg",
       "imageAlt": "Actual screenshot of the Back-Bench Developer Portfolio public website or demo",
       "viewButtonLabel": "View Project",
@@ -285,7 +529,7 @@
       "repoUrl": "https://github.com/Naveen798933/url-shortner",
       "scopeNote": "Live creation, redirect and persisted click count verified in the browser. New links are only created if the full short URL is shorter than the original. Redirects count total visits, not unique visitors. Original Express/MongoDB source is retained in the repository.",
       "screenshotUrl": "https://nvln.pages.dev/",
-      "order": 9,
+      "order": 12,
       "image": "assets/projects/url-shortener.jpg",
       "imageAlt": "Live LinkLite URL Shortener interface displaying 61% character savings and one tracked redirect.",
       "viewButtonLabel": "View Project",
@@ -315,7 +559,7 @@
       "repoUrl": "https://github.com/Naveen798933/Prompt_genarator",
       "screenshotUrl": "https://promptgenarator.vercel.app/",
       "scopeNote": "Public landing page and source repository verified. Demo designs are illustrative sample concepts; WhatsApp handoff and client mode are client-side features without server-side authentication.",
-      "order": 10,
+      "order": 13,
       "image": "assets/projects/naveen-kota-web-studio.jpg",
       "imageAlt": "Actual screenshot of the Naveen Kota Web Studio public mobile landing page",
       "viewButtonLabel": "View Project",
@@ -346,7 +590,7 @@
       "repoUrl": "https://github.com/Naveen798933/razorpay_project",
       "screenshotUrl": "https://razorpay-project-black.vercel.app/dashboard",
       "scopeNote": "Hackathon demo. Dashboard financial values are illustrative or seeded, not evidence of actual recovered revenue.",
-      "order": 11,
+      "order": 14,
       "image": "assets/projects/revive-ai.jpg",
       "imageAlt": "Actual screenshot of the Revive AI public website or demo",
       "viewButtonLabel": "View Project",
@@ -381,45 +625,10 @@
       "repoUrl": "https://github.com/Naveen798933/supervity",
       "screenshotUrl": "https://supervity-two.vercel.app/",
       "scopeNote": "Live React/FastAPI workbench with verified private account login, Neon PostgreSQL persistence, row-level tenant isolation, invoice intake, duplicate prevention, human approval and audit history. Public visitors can explore temporary fictional records. No real ERP or payment integration; evidence-grounded deterministic rules, not an external LLM.",
-      "order": 12,
+      "order": 15,
       "image": "assets/projects/resolve-ai.jpg",
       "imageAlt": "Actual screenshot of the ResolveAI public website or demo",
       "viewButtonLabel": "View Project",
-      "sourceButtonLabel": "GitHub"
-    },
-    {
-      "id": "synapse-virtual-company",
-      "title": "Synapse — Virtual Company",
-      "subtitle": "AI multi-agent software engineering and delivery workspace",
-      "category": "AI / Agentic Systems",
-      "featured": true,
-      "status": "Live beta",
-      "description": "A deployed multi-agent software engineering workspace that coordinates product planning, development, independent quality checks, code repair and approval-gated release preparation. The department workflow is being rolled out in a limited live beta.",
-      "technologies": [
-        "Node.js",
-        "JavaScript",
-        "SQLite",
-        "PostgreSQL",
-        "Redis",
-        "BullMQ",
-        "OpenRouter",
-        "Vercel Sandbox",
-        "Render"
-      ],
-      "highlights": [
-        "CEO-led task planning with separate development and quality departments",
-        "Agent-to-agent handoffs and live workflow telemetry",
-        "Independent QA, bounded automatic repair and verified ZIP release packaging",
-        "Free-provider quota controls, tenant isolation and human deployment approval"
-      ],
-      "liveUrl": "https://virtual-company-backend.onrender.com/",
-      "repoUrl": "https://github.com/Naveen798933/Virtual-Company",
-      "screenshotUrl": "https://virtual-company-backend.onrender.com/",
-      "scopeNote": "The Render-hosted workspace is live. Authenticated project creation, task persistence and safe failure handling were verified; the new department pipeline passed local tests with scripted AI transport. Full live AI code generation and generated-app browser, database and deployment checks remain pending because the free model returned an incomplete response. Department rollout is limited to a test project.",
-      "order": 13,
-      "image": "assets/projects/synapse-virtual-company.jpg",
-      "imageAlt": "Actual screenshot of the Synapse — Virtual Company public website or demo",
-      "viewButtonLabel": "Open Live Beta",
       "sourceButtonLabel": "GitHub"
     },
     {
@@ -448,7 +657,7 @@
       "repoUrl": "https://github.com/Naveen798933/PLAYGROUND-BOOKING-SYSTEM",
       "screenshotUrl": "https://naveen798933.github.io/PLAYGROUND-BOOKING-SYSTEM/",
       "scopeNote": "Browser-based interactive prototype with local state and illustrative bookings, not a connected sports-facility reservation service.",
-      "order": 14,
+      "order": 16,
       "image": "assets/projects/apexsports.jpg",
       "imageAlt": "Actual screenshot of the ApexSports public website or demo",
       "viewButtonLabel": "View Project",
@@ -480,7 +689,7 @@
       "repoUrl": "https://github.com/Naveen798933/RythuNest",
       "screenshotUrl": "https://rythu-nest.vercel.app/?demo=1",
       "scopeNote": "Read-only sample catalog. The live marketplace database is unavailable; demo orders and payments are disabled.",
-      "order": 15,
+      "order": 17,
       "image": "assets/projects/rythunest.jpg",
       "imageAlt": "Actual screenshot of the RythuNest public website or demo",
       "viewButtonLabel": "View Project",
@@ -513,49 +722,11 @@
       "repoUrl": "https://github.com/Naveen798933/login-Veda-project-1",
       "screenshotUrl": "https://naveen798933.github.io/login-Veda-project-1/",
       "scopeNote": "The public demo supports local editing only; multi-user synchronization, authentication and persistent document features require the backend.",
-      "order": 16,
+      "order": 18,
       "image": "assets/projects/logicveda.jpg",
       "imageAlt": "Actual screenshot of the LogicVeda public website or demo",
       "viewButtonLabel": "View Project",
       "sourceButtonLabel": "GitHub"
-    },
-    {
-      "id": "pipeline-os",
-      "title": "PipelineOS",
-      "subtitle": "Enterprise CRM & sales pipeline workspace",
-      "category": "Full Stack / Enterprise Software",
-      "featured": true,
-      "status": "Live platform",
-      "description": "A full-stack CRM with leads, customers, sales pipeline, tasks, meetings, analytics and CSV reporting. Visitors can sign in to the original client workspace using public demo credentials and explore sample records. A separate private administration console manages workspace invitations and roles; actual workspace registration requires administrator approval.",
-      "technologies": [
-        "React",
-        "TypeScript",
-        "Vite",
-        "Node.js",
-        "Express",
-        "MongoDB",
-        "Mongoose",
-        "Tailwind CSS"
-      ],
-      "highlights": [
-        "Lead, customer, sales pipeline, task and meeting management",
-        "Role-based invitation access and rotating JWT sessions",
-        "MongoDB-backed analytics, notifications and CSV reporting",
-        "Separate administrator console for team invitations, role management and connection monitoring"
-      ],
-      "liveUrl": "https://pipeline-os-project-nu.vercel.app/login",
-      "repoUrl": "https://github.com/Naveen798933/PipelineOS_project",
-      "scopeNote": "Client CRM and private admin console are live; 10 production connection checks passed. Public demo credentials open the original client workspace with isolated sample records. Real workspace access requires an administrator-approved invitation.",
-      "screenshotUrl": "https://pipeline-os-project-nu.vercel.app/login",
-      "order": 17,
-      "image": "assets/projects/pipeline-os.jpg",
-      "imageAlt": "Actual screenshot of the PipelineOS public website or demo",
-      "viewButtonLabel": "Open Client Panel",
-      "sourceButtonLabel": "GitHub",
-      "demoAccess": {
-        "email": "demo@pipelineos.example",
-        "password": "PipelineDemo!2026"
-      }
     }
   ]
 }

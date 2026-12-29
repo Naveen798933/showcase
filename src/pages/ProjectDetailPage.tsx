@@ -71,16 +71,7 @@ export function ProjectDetailPage() {
 
   const { previous, next } = getAdjacentProjects(project.id);
   const related = getRelatedProjects(project.id, 3);
-  const galleryScreenshots =
-    project.screenshots.length > 0
-      ? project.screenshots
-      : [
-          {
-            src: project.thumbnail,
-            alt: project.imageAlt,
-            caption: project.subtitle,
-          },
-        ];
+  const galleryScreenshots = project.screenshots;
 
   return (
     <motion.article
@@ -130,7 +121,7 @@ export function ProjectDetailPage() {
 
           {/* Primary External Links */}
           <div className="mt-8 flex flex-wrap items-center gap-3.5">
-            <a
+            {project.liveUrl && (<a
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -138,8 +129,8 @@ export function ProjectDetailPage() {
             >
               {project.viewButtonLabel || 'View Project'}
               <ArrowUpRight className="h-4 w-4" />
-            </a>
-            <a
+            </a>)}
+            {project.repoUrl && (<a
               href={project.repoUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -148,7 +139,7 @@ export function ProjectDetailPage() {
               <Github className="h-4 w-4" />
               {project.sourceButtonLabel || 'GitHub'}
               <ArrowUpRight className="h-4 w-4 opacity-70" />
-            </a>
+            </a>)}
             <button
               type="button"
               onClick={handleShare}
@@ -171,7 +162,7 @@ export function ProjectDetailPage() {
 
         {project.demoAccess && <DemoCredentials {...project.demoAccess} />}
         {/* Actual Website Screenshot */}
-        <button
+        {galleryScreenshots.length > 0 && <button
           type="button"
           onClick={() => setLightboxIndex(0)}
           className="group relative mt-12 block w-full overflow-hidden rounded-3xl bg-gradient-to-br from-accent-violet via-accent-pink to-accent-coral p-2 text-left shadow-2xl sm:p-4"
@@ -180,13 +171,28 @@ export function ProjectDetailPage() {
           <img
             src={resolveAssetUrl(project.thumbnail)}
             alt={project.imageAlt}
-            className="shot-pan aspect-[16/10] w-full rounded-2xl object-cover"
+            className="aspect-[16/10] w-full rounded-2xl bg-obsidian-950 object-contain"
           />
           <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-obsidian-950/80 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-md transition group-hover:bg-accent-cyan group-hover:text-obsidian-950">
             <Expand className="h-3.5 w-3.5" />
             Expand Screenshot
           </span>
-        </button>
+        </button>}
+        {galleryScreenshots.length > 1 && (
+          <section className="mt-10">
+            <h2 className="font-display text-2xl font-semibold text-white">Project screenshots</h2>
+            <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {galleryScreenshots.map((shot, index) => (
+                <button key={shot.src} type="button" onClick={() => setLightboxIndex(index)}
+                  className="glass-card overflow-hidden rounded-2xl text-left transition hover:border-accent-cyan/50">
+                  <img src={resolveAssetUrl(shot.src)} alt={shot.alt} loading="lazy" decoding="async"
+                    className="aspect-[16/10] w-full bg-obsidian-950 object-contain" />
+                  <span className="block p-4 text-sm text-slate-300">{shot.caption}</span>
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Main Content Grid */}
         <div className="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-12">
@@ -196,6 +202,21 @@ export function ProjectDetailPage() {
               <h2 className="font-display text-3xl font-bold text-white">What it is</h2>
               <p className="mt-4 text-base leading-relaxed text-slate-300">{project.description}</p>
             </section>
+
+            {project.architecture && (
+              <section>
+                <h2 className="font-display text-3xl font-bold text-white">System architecture</h2>
+                <ol className="mt-5 grid gap-3 sm:grid-cols-2">
+                  {project.architecture.map((step, index) => (
+                    <li key={step.label} className="glass-card rounded-2xl p-5">
+                      <p className="font-mono text-xs text-accent-cyan">Stage {index + 1}</p>
+                      <h3 className="mt-2 font-semibold text-white">{step.label}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-slate-300">{step.detail}</p>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )}
 
             {/* Honest Scope & Verification Note */}
             <section className="rounded-2xl border border-amber-500/25 bg-amber-500/[0.06] p-6">
@@ -272,7 +293,8 @@ export function ProjectDetailPage() {
                 </dl>
 
                 <div className="mt-6 flex flex-col gap-2.5 border-t border-white/[0.06] pt-5">
-                  <a
+                  {!project.liveUrl && !project.repoUrl && <p className="text-sm text-slate-400">Public demo and source links not available.</p>}
+                  {project.liveUrl && (<a
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -280,8 +302,8 @@ export function ProjectDetailPage() {
                   >
                     {project.viewButtonLabel || 'View Project'}
                     <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                  <a
+                  </a>)}
+                  {project.repoUrl && (<a
                     href={project.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -289,7 +311,7 @@ export function ProjectDetailPage() {
                   >
                     <Github className="h-3.5 w-3.5" />
                     {project.sourceButtonLabel || 'GitHub'}
-                  </a>
+                  </a>)}
                 </div>
               </div>
             </div>

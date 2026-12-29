@@ -31,6 +31,8 @@ export interface ProjectRecord {
   imageAlt: string;
   viewButtonLabel: string;
   sourceButtonLabel: string;
+  gallery?: ProjectScreenshot[];
+  architecture?: { label: string; detail: string }[];
 }
 
 export interface ProjectManifest {
@@ -77,13 +79,13 @@ export const projects: Project[] = [...projectManifest.projects]
     ...record,
     tagline: record.subtitle,
     thumbnail: record.image,
-    screenshots: [
+    screenshots: record.gallery ?? (record.image ? [
       {
         src: record.image,
         alt: record.imageAlt,
         caption: `${record.title} — public site screenshot (${record.status}).`,
       },
-    ],
+    ] : []),
     techStack: record.technologies,
     features: record.highlights,
     githubUrl: record.repoUrl,

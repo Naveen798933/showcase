@@ -5,7 +5,7 @@ const capabilities = [
     icon: Layers,
     title: 'Architecture & Scalability',
     description:
-      'Strongly typed TypeScript codebases, clean state boundaries, modular component primitives, and zero unnecessary dependencies.',
+      'Strongly typed TypeScript codebases, clean state boundaries, modular component primitives, and a focus on maintainable dependencies.',
   },
   {
     icon: Cpu,
@@ -17,7 +17,7 @@ const capabilities = [
     icon: Gauge,
     title: 'Performance by Default',
     description:
-      'Code-split vendor bundles, lazy-loaded media, GPU-composited animations, and tight frame budgets verified for smooth 60 FPS interaction.',
+      'Code-split vendor bundles, lazy-loaded media, GPU-composited animations, and a focus on smooth interactions and efficient rendering.',
   },
   {
     icon: ShieldCheck,

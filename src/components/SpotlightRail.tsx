@@ -9,7 +9,7 @@ import { useReducedMotion } from '../hooks/useReducedMotion';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const picks = projects.filter((p) => p.featured).sort(compareLiveFirst).slice(0, 4);
+const picks = projects.filter((p) => p.featured && p.thumbnail).sort(compareLiveFirst).slice(0, 4);
 
 /** Top projects move sideways while the section stays pinned. */
 export function SpotlightRail() {
