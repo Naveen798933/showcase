@@ -15,6 +15,8 @@ import { TechMarquee } from '../components/TechMarquee';
 import { ProjectFilters, type SortOption } from '../components/ProjectFilters';
 import { ProjectGrid } from '../components/ProjectGrid';
 import type { ProjectViewMode } from '../components/ProjectCard';
+import { CaseStudies } from '../components/CaseStudies';
+import { HireMe } from '../components/HireMe';
 import { AboutMe } from '../components/AboutMe';
 import { AboutSection } from '../components/AboutSection';
 import { Credentials } from '../components/Credentials';
@@ -175,6 +177,8 @@ export function HomePage() {
         </div>
       </section>
 
+      <CaseStudies />
+      <HireMe />
       <AboutMe />
       <Credentials />
       <AboutSection />
