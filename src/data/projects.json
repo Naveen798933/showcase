@@ -272,10 +272,10 @@
       "liveUrl": "https://skilltrix-platform.onrender.com/",
       "repoUrl": "https://github.com/Naveen798933/skilltrix",
       "screenshotUrl": "https://skilltrix-platform.onrender.com/",
-      "scopeNote": "Owner confirmed completion and Render deployment. The endpoint returned a gateway error or warming screen during the 29 Dec 2026 review; current availability is not confirmed. Screenshot is from an earlier capture.",
+      "scopeNote": "Public homepage and nine-course catalog were verified on 29 Dec 2026 after an initial Render cold start. Authenticated learner, certification and live classroom flows were not exhaustively re-tested.",
       "order": 5,
-      "image": "assets/projects/skilltrix.jpg",
-      "imageAlt": "Actual screenshot of the SkillTrix public website or demo",
+      "image": "assets/projects/skilltrix-home.jpg",
+      "imageAlt": "SkillTrix public homepage and learning platform",
       "viewButtonLabel": "View Project",
       "sourceButtonLabel": "GitHub",
       "architecture": [
@@ -294,6 +294,18 @@
         {
           "label": "Live features",
           "detail": "Socket.io communication"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "assets/projects/skilltrix-home.jpg",
+          "alt": "SkillTrix public homepage and learning platform",
+          "caption": "Homepage · Captured 29 Dec 2026"
+        },
+        {
+          "src": "assets/projects/skilltrix-catalog.jpg",
+          "alt": "SkillTrix course catalog with nine courses and filters",
+          "caption": "Course catalog · Captured 29 Dec 2026"
         }
       ]
     },
